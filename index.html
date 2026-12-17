@@ -318,9 +318,6 @@
       applyTheme(isDark);
     }
 
-    // 対象アプリの識別子（各アプリのバックアップ/保存キーを順次集約）
-    const APP_IDS = ['SEV2027', 'IPV1084', 'CJV315'];
-
     // 各スコア（月間・総得点）を単色で表示
     function renderScores({ monthly = 0, total = 0 } = {}) {
       const mEl = document.getElementById('monthly-kojo-score');
@@ -329,50 +326,101 @@
       if (tEl) tEl.textContent = Number(total || 0).toFixed(1);
     }
 
-    // 各アプリのバックアップデータ（localStorage等）から向上得点を集計
+    // dailyHistory ({"YYYY-MM-DD": number} または 配列) から今月分の正解数を合計
+    function sumMonthlyFromHistory(history, currentYearMonth) {
+      if (!history || typeof history !== 'object') return 0;
+      let count = 0;
+      if (Array.isArray(history)) {
+        history.forEach((entry) => {
+          if (!entry || typeof entry !== 'object') return;
+          const dateStr = String(entry.date || '');
+          if (dateStr.startsWith(currentYearMonth)) {
+            count += Number(entry.count ?? entry.score ?? entry.correct ?? 0) || 0;
+          }
+        });
+      } else {
+        Object.entries(history).forEach(([dateStr, val]) => {
+          if (String(dateStr).startsWith(currentYearMonth)) {
+            count += Number(val) || 0;
+          }
+        });
+      }
+      return count;
+    }
+
+    // URL-safe Base64 文字列をデコードしてJSON化を試みる
+    function tryDecodePayload(raw) {
+      if (!raw || typeof raw !== 'string') return null;
+      const trimmed = raw.trim();
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        try { return JSON.parse(trimmed); } catch { return null; }
+      }
+      try {
+        const b64 = trimmed.replace(/-/g, '+').replace(/_/g, '/');
+        const json = decodeURIComponent(escape(atob(b64)));
+        return JSON.parse(json);
+      } catch {
+        return null;
+      }
+    }
+
+    // 同じサイト(origin)内の localStorage を全スキャンし、
+    // 1正解 = 0.5P で月間得点・総得点を自動集計
     function aggregateScoresFromBackups() {
-      let monthly = 0;
-      let total = 0;
+      let monthlyCorrect = 0;
+      let totalCorrect = 0;
+      let directMonthly = 0;
+      let directTotal = 0;
 
       const now = new Date();
-      const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+      const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 
-      APP_IDS.forEach((appId) => {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        const raw = localStorage.getItem(key);
+        if (!raw) continue;
+
         try {
-          // 想定されるバックアップキーを探索（アプリ名を含むJSONデータ）
-          for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            if (!key || !key.toUpperCase().includes(appId)) continue;
-            const raw = localStorage.getItem(key);
-            if (!raw || (!raw.startsWith('{') && !raw.startsWith('['))) continue;
-
-            const data = JSON.parse(raw);
-            // 1) 直接スコアフィールドを持っている場合
-            if (typeof data.totalKojo === 'number') total += data.totalKojo;
-            if (typeof data.monthlyKojo === 'number') monthly += data.monthlyKojo;
-
-            // 2) 日別履歴オブジェクト/配列を持っている場合（例: history / logs / dailyScores）
-            const logs = Array.isArray(data.history) ? data.history
-              : Array.isArray(data.logs) ? data.logs
-              : null;
-            if (logs) {
-              logs.forEach((entry) => {
-                const pts = Number(entry.score ?? entry.kojo ?? entry.points ?? 0);
-                if (!pts) return;
-                total += pts;
-                const d = entry.date ? new Date(entry.date) : null;
-                if (d && !isNaN(d)) {
-                  if (d >= monthStart) monthly += pts;
-                }
-              });
+          // 1) 単一の数値キー（例: totalCorrectScoreCount, sev2027_score 等）
+          if (/^\d+(\.\d+)?$/.test(raw.trim())) {
+            const num = Number(raw.trim());
+            const lk = key.toLowerCase();
+            if (lk.includes('totalcorrectscore') || lk.includes('correctscorecount')) {
+              totalCorrect += num;
             }
+            continue;
+          }
+
+          // 2) JSON または Base64 ペイロードを解析
+          const data = tryDecodePayload(raw);
+          if (!data || typeof data !== 'object') continue;
+
+          // 直接スコアが保存されている場合
+          if (typeof data.totalKojo === 'number') directTotal += data.totalKojo;
+          if (typeof data.monthlyKojo === 'number') directMonthly += data.monthlyKojo;
+
+          // SEV2027 / IPV1084 / CJV315 共通の totalCorrectScoreCount / s
+          if (typeof data.totalCorrectScoreCount === 'number') {
+            totalCorrect += data.totalCorrectScoreCount;
+          } else if (typeof data.s === 'number' && data.v === 2) {
+            totalCorrect += data.s;
+          }
+
+          // SEV2027 / IPV1084 / CJV315 共通の dailyHistory / h
+          const hist = data.dailyHistory || (data.v === 2 ? data.h : null) || data.history;
+          if (hist && typeof hist === 'object') {
+            monthlyCorrect += sumMonthlyFromHistory(hist, currentYearMonth);
           }
         } catch (err) {
-          console.warn(`[Cristiano] ${appId} のデータ読込をスキップしました:`, err);
+          console.warn(`[Cristiano] ${key} の読込をスキップしました:`, err);
         }
-      });
+      }
 
-      return { monthly, total };
+      return {
+        monthly: directMonthly + monthlyCorrect * 0.5,
+        total: directTotal + totalCorrect * 0.5,
+      };
     }
 
     function refreshScores() {
@@ -383,17 +431,13 @@
         const now = new Date();
         const hh = String(now.getHours()).padStart(2, '0');
         const mm = String(now.getMinutes()).padStart(2, '0');
-        label.textContent = `最終反映: ${hh}:${mm}（各アプリのバックアップ更新を自動検知）`;
+        label.textContent = `最終反映: ${hh}:${mm}（各アプリの保存データを自動集計）`;
       }
     }
 
-    // 他タブ（各アプリ）でバックアップが保存されたら自動で順次反映
-    window.addEventListener('storage', (e) => {
-      if (!e.key) return;
-      const upper = e.key.toUpperCase();
-      if (APP_IDS.some((id) => upper.includes(id))) {
-        refreshScores();
-      }
+    // 他タブ（各アプリ）で保存されたら自動で反映
+    window.addEventListener('storage', () => {
+      refreshScores();
     });
 
     // アプリから戻ってきたときにも最新状態を再反映

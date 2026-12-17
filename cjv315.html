@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CJV315-古文単語</title>
+    <meta name="description" content="大学入試・共通テスト対策の古文単語315を選択クイズ形式で効率よく暗記できる完全無料Web学習アプリ。">
+    <meta name="keywords" content="古文単語315,CJV315,古文単語,暗記,天白,クイズ,大学受験,ニコラテスラ">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans JP & Shippori Mincho -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QRコード生成 & 画像解析ライブラリ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Shippori Mincho"', 'serif'],
+                    },
+                    colors: {
+                        washi: '#FAF8F5',
+                        sumi: '#1E293B',
+                        indigo: {
+                            850: '#1E1B4B',
+                            950: '#0F172A',
+                        },
+                        matcha: '#2E6B58',
+                        shu: '#C83C32',
+                        kin: '#C69C3A',
+                    },
+                    animation: {
+                        'pop': 'pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+                        'fade-in': 'fadeIn 0.25s ease-out',
+                    },
+                    keyframes: {
+                        pop: {
+                            '0%': { transform: 'scale(0.85)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(6px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            background-image: radial-gradient(#E2DDD5 0.75px, transparent 0.75px);
+            background-size: 20px 20px;
+            color: #1E293B;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1EDE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .choice-btn {
+            transition: all 0.15s ease;
+        }
+        .choice-btn:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+        /* ==================== ダークモード用スタイル ==================== */
+        html.dark body {
+            background-color: #09090B;
+            background-image: radial-gradient(#1D1D21 0.75px, transparent 0.75px);
+            color: #F4F4F5;
+        }
+        html.dark header {
+            background-color: rgba(9, 9, 11, 0.96) !important;
+            border-color: #222226 !important;
+        }
+        html.dark .bg-white,
+        html.dark .bg-white\/90 {
+            background-color: #131316 !important;
+        }
+        html.dark .bg-stone-50,
+        html.dark .bg-stone-50\/80,
+        html.dark .bg-stone-50\/50,
+        html.dark .bg-stone-100,
+        html.dark .bg-stone-100\/90 {
+            background-color: #0C0C0E !important;
+        }
+        html.dark .bg-indigo-50,
+        html.dark .bg-indigo-50\/70 {
+            background-color: rgba(56, 114, 156, 0.16) !important;
+        }
+        html.dark .bg-emerald-50,
+        html.dark .bg-emerald-50\/70,
+        html.dark .bg-emerald-50\/60 {
+            background-color: rgba(16, 92, 68, 0.24) !important;
+        }
+        html.dark .bg-amber-50,
+        html.dark .bg-amber-50\/60 {
+            background-color: rgba(146, 86, 28, 0.24) !important;
+        }
+        html.dark .bg-rose-50,
+        html.dark .bg-rose-50\/70 {
+            background-color: rgba(148, 38, 66, 0.24) !important;
+        }
+        html.dark .border-stone-200,
+        html.dark .border-stone-200\/90,
+        html.dark .border-stone-200\/80,
+        html.dark .border-stone-100,
+        html.dark .border-stone-300 {
+            border-color: #242429 !important;
+        }
+        html.dark .border-indigo-100,
+        html.dark .border-indigo-200,
+        html.dark .border-indigo-200\/80 {
+            border-color: rgba(96, 154, 196, 0.34) !important;
+        }
+        html.dark .border-amber-200,
+        html.dark .border-amber-200\/90,
+        html.dark .border-amber-300 {
+            border-color: rgba(217, 155, 78, 0.36) !important;
+        }
+        html.dark .border-rose-200,
+        html.dark .border-rose-200\/90,
+        html.dark .border-rose-300 {
+            border-color: rgba(214, 92, 118, 0.36) !important;
+        }
+        html.dark .border-emerald-200,
+        html.dark .border-emerald-300,
+        html.dark .border-slate-200 {
+            border-color: #242429 !important;
+        }
+        html.dark .kojo-tier-5 {
+            background-color: #09090B !important;
+            border-color: #323238 !important;
+        }
+        html.dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #242429 !important;
+        }
+        html.dark .text-slate-900,
+        html.dark .text-slate-800,
+        html.dark .text-indigo-950,
+        html.dark .text-emerald-950,
+        html.dark .text-amber-950 {
+            color: #F4F4F5 !important;
+        }
+        html.dark .text-slate-700,
+        html.dark .text-slate-600 {
+            color: #D4D4D8 !important;
+        }
+        html.dark .text-slate-500,
+        html.dark .text-slate-400 {
+            color: #9CA3AF !important;
+        }
+        html.dark .text-indigo-700,
+        html.dark .text-indigo-800,
+        html.dark .text-indigo-900 {
+            color: #7DB8E2 !important;
+        }
+        html.dark .text-indigo-600,
+        html.dark .text-indigo-500,
+        html.dark .text-indigo-400 {
+            color: #6AA7D4 !important;
+        }
+        html.dark .bg-indigo-950 {
+            background-color: #18181B !important;
+            border: 1px solid #323238 !important;
+        }
+        html.dark .bg-indigo-600 {
+            background-color: #2B628A !important;
+        }
+        html.dark .bg-indigo-600:hover:not(:disabled) {
+            background-color: #3574A1 !important;
+        }
+        html.dark .bg-indigo-400 {
+            background-color: #5C9CC9 !important;
+        }
+        html.dark .text-emerald-800,
+        html.dark .text-emerald-700 {
+            color: #6EE7B7 !important;
+        }
+        html.dark .text-amber-800,
+        html.dark .text-amber-900 {
+            color: #F6C873 !important;
+        }
+        html.dark .text-rose-700,
+        html.dark .text-rose-800,
+        html.dark .text-rose-950 {
+            color: #F497A9 !important;
+        }
+        html.dark .hover\:bg-stone-50:hover,
+        html.dark .hover\:bg-stone-50\/80:hover,
+        html.dark .hover\:bg-stone-100:hover,
+        html.dark .hover\:bg-stone-200\/70:hover {
+            background-color: #1F1F24 !important;
+        }
+        html.dark .hover\:bg-indigo-50:hover,
+        html.dark .hover\:bg-indigo-50\/40:hover {
+            background-color: rgba(56, 114, 156, 0.22) !important;
+        }
+        html.dark .hover\:bg-amber-50:hover {
+            background-color: rgba(180, 110, 40, 0.22) !important;
+        }
+        html.dark .hover\:bg-rose-600:hover:not(:disabled) {
+            background-color: #C83E5B !important;
+            color: #FFFFFF !important;
+        }
+        html.dark .hover\:bg-emerald-600:hover:not(:disabled) {
+            background-color: #0D8A63 !important;
+            color: #FFFFFF !important;
+        }
+        html.dark .hover\:bg-indigo-600:hover:not(:disabled) {
+            background-color: #3574A1 !important;
+            color: #FFFFFF !important;
+        }
+        html.dark .hover\:bg-amber-500:hover:not(:disabled) {
+            background-color: #C27B28 !important;
+            color: #FFFFFF !important;
+        }
+        html.dark .choice-btn {
+            background-color: #131316 !important;
+            color: #F4F4F5 !important;
+            border-color: #242429 !important;
+        }
+        html.dark .choice-btn:hover:not(:disabled) {
+            border-color: #5C9CC9 !important;
+            background-color: rgba(56, 114, 156, 0.14) !important;
+        }
+        html.dark .choice-btn span:first-child {
+            background-color: #0C0C0E !important;
+            color: #E4E4E7 !important;
+            border-color: #34343B !important;
+        }
+        html.dark .bg-emerald-100 {
+            background-color: rgba(16, 185, 129, 0.2) !important;
+        }
+        html.dark .bg-amber-100 {
+            background-color: rgba(245, 158, 11, 0.2) !important;
+        }
+        html.dark .bg-rose-100 {
+            background-color: rgba(244, 63, 94, 0.2) !important;
+        }
+        html.dark .bg-slate-100,
+        html.dark .bg-slate-200 {
+            background-color: #202024 !important;
+        }
+        html.dark input,
+        html.dark textarea {
+            background-color: #0C0C0E !important;
+            color: #F4F4F5 !important;
+            border-color: #242429 !important;
+        }
+        html.dark ::-webkit-scrollbar-track {
+            background: #09090B;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #242429;
+        }
+        #backup-qr-container canvas,
+        #backup-qr-container img {
+            image-rendering: pixelated;
+            display: block;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- ヘッダーナビゲーション -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-2.5 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-1">
+            <!-- ロゴ・タイトル -->
+            <button onclick="switchTab('stages')" class="flex items-center gap-1.5 sm:gap-2.5 text-left group focus:outline-none min-w-0 shrink">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-950 text-amber-300 flex items-center justify-center font-serif font-extrabold text-base sm:text-lg shadow-sm group-hover:bg-indigo-900 transition shrink-0">
+                    C
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1 sm:gap-1.5">
+                        <h1 class="font-serif font-extrabold text-sm sm:text-lg text-slate-900 tracking-tight leading-none whitespace-nowrap">
+                            CJV<span class="text-indigo-700">315</span>
+                        </h1>
+                        <span class="text-[9px] sm:text-[11px] font-bold text-slate-500 bg-stone-100 px-1 sm:px-1.5 py-0.5 rounded border border-stone-200/80 whitespace-nowrap">古文単語315対応</span>
+                    </div>
+                    <p class="hidden sm:block text-[11px] text-slate-500 font-medium mt-0.5">Classical Japanese Vocabulary</p>
+                </div>
+            </button>
+
+            <!-- ナビゲーションタブ & リセット -->
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                <!-- スマホ版：Stage(S) / Words(W) 1ボタン切替 -->
+                <button id="nav-mobile-toggle" onclick="toggleMobileTab()" title="Stage / Words 切り替え" class="sm:hidden w-7 h-7 rounded-xl bg-stone-100 hover:bg-indigo-50 text-indigo-950 border border-stone-200 text-xs font-extrabold transition flex items-center justify-center shrink-0">
+                    S
+                </button>
+                <!-- PC版：2タブ切替 -->
+                <nav class="hidden sm:flex bg-stone-100 p-1 rounded-xl border border-stone-200/80">
+                    <button id="nav-stages" onclick="switchTab('stages')" class="px-3 py-1.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5 bg-white text-indigo-950 shadow-sm whitespace-nowrap">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        <span>Stage</span>
+                    </button>
+                    <button id="nav-dict" onclick="switchTab('dict')" class="px-3 py-1.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>Words</span>
+                    </button>
+                </nav>
+                <button id="btn-theme-toggle" onclick="toggleDarkMode()" title="ダークモード切り替え" class="p-1.5 sm:p-2 rounded-xl bg-stone-100 hover:bg-indigo-50 text-slate-700 border border-stone-200 transition flex items-center justify-center shrink-0">
+                    <i id="icon-theme" data-lucide="moon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-700"></i>
+                </button>
+                <button onclick="openBackupModal()" title="データの引き継ぎ・バックアップ" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-stone-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-900 border border-stone-200 text-xs font-bold transition flex items-center gap-1 shrink-0">
+                    <i data-lucide="save" class="w-3.5 h-3.5 text-indigo-700"></i>
+                    <span class="hidden sm:inline">Backup</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ領域 -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
+
+        <!-- ==================== 1. ホーム / ステージ選択画面 ==================== -->
+        <section id="view-stages" class="space-y-4 animate-fade-in">
+            <!-- 全体進捗ダッシュボード -->
+            <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-stone-200/90 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 sm:gap-2.5 mb-2.5">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm sm:text-lg font-bold text-slate-900">Mastery Rate</h2>
+                        <div class="text-right sm:hidden">
+                            <span id="stat-percent-mobile" class="hidden">0.0</span>
+                        </div>
+                    </div>
+
+                    <!-- ステータス別カウントバッジ -->
+                    <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold">
+                        <span class="px-2 sm:px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 whitespace-nowrap">
+                            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                            <span class="hidden sm:inline">Learned: </span><strong id="stat-mastered" class="text-xs sm:text-sm">0</strong>
+                        </span>
+                        <span class="px-2 sm:px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 whitespace-nowrap">
+                            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500 shrink-0"></span>
+                            <span class="hidden sm:inline">Learning: </span><strong id="stat-learning" class="text-xs sm:text-sm">0</strong>
+                        </span>
+                        <span class="px-2 sm:px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 whitespace-nowrap">
+                            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-400 shrink-0"></span>
+                            <span class="hidden sm:inline">Unlearned: </span><strong id="stat-unlearned" class="text-xs sm:text-sm">315</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- プログレスバー -->
+                <div class="space-y-1">
+                    <div class="flex justify-between text-[11px] sm:text-xs font-bold text-slate-600">
+                        <span><span class="hidden sm:inline">Mastery Rate: </span><span id="stat-percent" class="text-indigo-700 text-xs sm:text-sm font-extrabold">0.0</span>%</span>
+                        <span><span id="stat-mastered-sub">0</span> / 315 words</span>
+                    </div>
+                    <div class="w-full h-2 sm:h-2.5 bg-stone-100 rounded-full overflow-hidden flex border border-stone-200/70">
+                        <div id="bar-mastered" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                        <div id="bar-learning" class="h-full bg-amber-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- 名言（方丈記） -->
+                <div class="mt-2.5 pt-2 border-t border-stone-100 flex flex-col items-center justify-center text-center">
+                    <div class="flex items-center justify-center gap-1.5">
+                        <i data-lucide="feather" class="w-3 h-3 text-indigo-400 shrink-0"></i>
+                        <p class="font-serif text-[11px] sm:text-xs text-slate-500 tracking-wider">
+                            ゆく河の流れは絶えずして、<br class="sm:hidden">しかも、もとの水にあらず。
+                        </p>
+                    </div>
+                    <p class="hidden sm:block text-[10px] text-slate-400/80 tracking-wide mt-0.5">
+                        The river flows on without end, and yet its waters are never the same.
+                    </p>
+                </div>
+
+                <!-- 日別学習履歴（棒グラフ）＆ 向上得点 -->
+                <div class="mt-2.5 pt-2.5 border-t border-stone-100 flex items-stretch gap-2.5 sm:gap-4">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[11px] sm:text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-indigo-600"></i>
+                                <span>Learning Progress</span>
+                            </span>
+                        </div>
+                        <div id="study-history-chart" class="h-14 sm:h-16 flex items-end gap-1 sm:gap-1.5 pt-2 px-0.5">
+                            <!-- JSでPC14日間・スマホ5日間の棒グラフを描画 -->
+                        </div>
+                    </div>
+
+                    <!-- 向上得点ボックス -->
+                    <div id="kojo-score-box" class="w-24 sm:w-32 shrink-0 rounded-xl bg-indigo-50/70 border border-indigo-100 p-2 sm:p-2.5 flex flex-col items-center justify-center text-center transition-colors">
+                        <span id="kojo-score-label" class="text-[10px] sm:text-xs font-bold text-indigo-800 flex items-center gap-1">
+                            <i id="kojo-score-icon" data-lucide="trending-up" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-indigo-600"></i>
+                            <span>向上得点</span>
+                        </span>
+                        <div id="kojo-score-value-wrap" class="mt-1 font-black text-indigo-950 leading-none">
+                            <span id="stat-kojo-score" class="text-lg sm:text-2xl">0.0</span><span class="text-[10px] sm:text-xs font-bold ml-0.5">P</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- スペシャル演習モード（未習得・習得済み・全315語ランダム・Save） -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-3">
+                <!-- 未習得の単語から出題 -->
+                <div class="bg-white rounded-2xl p-2.5 sm:p-4 border border-stone-200 shadow-sm flex flex-col justify-between gap-2 sm:gap-3">
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="flame" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-xs sm:text-base">Unlearned Words</h3>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <button onclick="startSpecialQuiz('unlearned', 10)" class="unlearned-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold text-xs transition shadow-2xs">10</button>
+                        <button onclick="startSpecialQuiz('unlearned', 20)" class="unlearned-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold text-xs transition shadow-2xs">20</button>
+                        <button onclick="startSpecialQuiz('unlearned', 50)" class="unlearned-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold text-xs transition shadow-2xs">50</button>
+                        <button onclick="startSpecialQuiz('unlearned', 100)" class="unlearned-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold text-xs transition shadow-2xs">100</button>
+                        <button onclick="startSpecialQuiz('unlearned', 'all')" class="unlearned-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold text-xs transition shadow-2xs">All</button>
+                    </div>
+                </div>
+
+                <!-- 習得済み単語の記憶チェック -->
+                <div class="bg-white rounded-2xl p-2.5 sm:p-4 border border-stone-200 shadow-sm flex flex-col justify-between gap-2 sm:gap-3">
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-xs sm:text-base">Learned Words</h3>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <button onclick="startSpecialQuiz('mastered', 10)" class="mastered-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 font-bold text-xs transition shadow-2xs">10</button>
+                        <button onclick="startSpecialQuiz('mastered', 20)" class="mastered-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 font-bold text-xs transition shadow-2xs">20</button>
+                        <button onclick="startSpecialQuiz('mastered', 50)" class="mastered-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 font-bold text-xs transition shadow-2xs">50</button>
+                        <button onclick="startSpecialQuiz('mastered', 100)" class="mastered-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 font-bold text-xs transition shadow-2xs">100</button>
+                        <button onclick="startSpecialQuiz('mastered', 'all')" class="mastered-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 font-bold text-xs transition shadow-2xs">All</button>
+                    </div>
+                </div>
+
+                <!-- 全315語ランダム出題 -->
+                <div class="bg-white rounded-2xl p-2.5 sm:p-4 border border-indigo-200/80 shadow-sm flex flex-col justify-between gap-2 sm:gap-3">
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="shuffle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-xs sm:text-base">Random315</h3>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <button onclick="startAllRandomQuiz(10)" class="py-1.5 sm:py-2 px-1 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-900 hover:text-white border border-indigo-200 font-bold text-xs transition shadow-2xs">10</button>
+                        <button onclick="startAllRandomQuiz(20)" class="py-1.5 sm:py-2 px-1 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-900 hover:text-white border border-indigo-200 font-bold text-xs transition shadow-2xs">20</button>
+                        <button onclick="startAllRandomQuiz(50)" class="py-1.5 sm:py-2 px-1 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-900 hover:text-white border border-indigo-200 font-bold text-xs transition shadow-2xs">50</button>
+                        <button onclick="startAllRandomQuiz(100)" class="py-1.5 sm:py-2 px-1 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-900 hover:text-white border border-indigo-200 font-bold text-xs transition shadow-2xs">100</button>
+                        <button onclick="startAllRandomQuiz(315)" class="py-1.5 sm:py-2 px-1 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-900 hover:text-white border border-indigo-200 font-bold text-xs transition shadow-2xs">315</button>
+                    </div>
+                </div>
+
+                <!-- Save済み単語から出題 -->
+                <div class="bg-white rounded-2xl p-2.5 sm:p-4 border border-amber-200/90 shadow-sm flex flex-col justify-between gap-2 sm:gap-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 sm:gap-3">
+                            <div class="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+                                <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-amber-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-xs sm:text-base">Saved Words</h3>
+                            </div>
+                        </div>
+                        <span id="badge-checked-count" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold shrink-0">0</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <button onclick="startSpecialQuiz('checked', 10)" class="checked-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-amber-50 hover:bg-amber-500 text-amber-900 hover:text-white border border-amber-200 font-bold text-xs transition shadow-2xs">10</button>
+                        <button onclick="startSpecialQuiz('checked', 20)" class="checked-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-amber-50 hover:bg-amber-500 text-amber-900 hover:text-white border border-amber-200 font-bold text-xs transition shadow-2xs">20</button>
+                        <button onclick="startSpecialQuiz('checked', 50)" class="checked-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-amber-50 hover:bg-amber-500 text-amber-900 hover:text-white border border-amber-200 font-bold text-xs transition shadow-2xs">50</button>
+                        <button onclick="startSpecialQuiz('checked', 100)" class="checked-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-amber-50 hover:bg-amber-500 text-amber-900 hover:text-white border border-amber-200 font-bold text-xs transition shadow-2xs">100</button>
+                        <button onclick="startSpecialQuiz('checked', 'all')" class="checked-count-btn py-1.5 sm:py-2 px-1 rounded-xl bg-amber-50 hover:bg-amber-500 text-amber-900 hover:text-white border border-amber-200 font-bold text-xs transition shadow-2xs">All</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ステージ選択グリッド -->
+            <div>
+                <div class="flex items-center justify-between mb-2 sm:mb-3">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="grid" class="w-4 h-4 text-indigo-700"></i>
+                        <span>Stage</span>
+                    </h3>
+                </div>
+                <div id="stage-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3">
+                    <!-- JSで動的に21ステージを描画 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. クイズ（演習テスト）画面 ==================== -->
+        <section id="view-quiz" class="hidden max-w-3xl mx-auto animate-fade-in">
+            <!-- 上部バー（戻る・進捗・タイマー） -->
+            <div class="bg-white rounded-2xl p-2.5 sm:p-4 border border-stone-200 shadow-sm mb-3 sm:mb-4">
+                <div class="flex items-center justify-between gap-1.5 mb-2">
+                    <button onclick="quitQuiz()" class="text-xs font-bold text-slate-500 hover:text-slate-900 flex items-center gap-0.5 sm:gap-1 py-1 px-1.5 sm:px-2 rounded-lg hover:bg-stone-100 transition shrink-0 whitespace-nowrap">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                        <span>戻る</span>
+                    </button>
+
+                    <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 justify-center">
+                        <span id="quiz-mode-label" class="px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-100 truncate">
+                            ステージ 1
+                        </span>
+                        <span class="text-xs sm:text-sm font-extrabold text-slate-700 whitespace-nowrap shrink-0">
+                            <span id="quiz-q-num" class="text-indigo-700 text-sm sm:text-base">1</span>/<span id="quiz-q-total">15</span>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-1 shrink-0 whitespace-nowrap">
+                        <i data-lucide="timer" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-700"></i>
+                        <span id="timer-text" class="font-mono text-xs sm:text-sm font-bold text-indigo-900">12.0秒</span>
+                    </div>
+                </div>
+
+                <!-- 12秒制限時間ゲージ -->
+                <div class="w-full h-1.5 sm:h-2 bg-stone-100 rounded-full overflow-hidden">
+                    <div id="timer-bar" class="h-full bg-indigo-600 transition-all duration-75 ease-linear" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <!-- 問題カード（スマホ版では回答後にカード全体をタップして次へ進める） -->
+            <div id="question-card" onclick="handleQuestionCardClick()" class="bg-white rounded-2xl p-3.5 sm:p-6 border border-stone-200 shadow-sm text-center mb-3 sm:mb-4 relative overflow-hidden transition">
+                <!-- クイズ中の任意Saveボタン -->
+                <button id="btn-quiz-check" onclick="event.stopPropagation(); toggleCurrentQuizWordCheck()" title="この単語をSave（★）する" class="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 p-1.5 sm:p-2 rounded-xl border border-stone-200 bg-stone-50/80 hover:bg-amber-50 text-slate-400 transition focus:outline-none">
+                    <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </button>
+
+                <!-- 現在の単語の習得ステータスバッジ -->
+                <div class="flex justify-center mb-1 sm:mb-2">
+                    <span id="word-status-badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-bold bg-slate-100 text-slate-600">
+                        Unlearned
+                    </span>
+                </div>
+
+                <!-- 古文単語・読み -->
+                <p id="word-reading" class="text-xs sm:text-base font-medium text-indigo-700 tracking-widest mb-0.5 sm:mb-1">おどろく</p>
+                <h2 id="word-display" class="font-serif font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-wide my-0.5 sm:my-1.5">
+                    驚く
+                </h2>
+                <!-- スマホ版：回答後に表示される次へタップ案内 -->
+                <div id="mobile-next-hint" class="hidden sm:hidden mt-2 pt-2 border-t border-indigo-200/80 text-xs font-black text-indigo-700 flex items-center justify-center gap-1 animate-pop">
+                    <span id="mobile-next-label">Tap to Continue</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </div>
+            </div>
+
+            <!-- 選択肢グリッド (PC: 1〜8 + 9＆次へ / スマホ: 1〜6 + 7) -->
+            <div id="choices-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+                <!-- JSで選択肢ボタンを生成 -->
+            </div>
+        </section>
+
+        <!-- ==================== 3. リザルト（ステージ結果）画面 ==================== -->
+        <section id="view-result" class="hidden max-w-2xl mx-auto animate-fade-in">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-sm text-center space-y-6">
+                <div>
+                    <div id="result-icon-box" class="w-16 h-16 rounded-2xl bg-indigo-950 text-amber-300 flex items-center justify-center mx-auto mb-3 shadow-md">
+                        <i data-lucide="crown" class="w-8 h-8"></i>
+                    </div>
+                    <p id="result-subtitle" class="text-xs font-bold text-indigo-700 tracking-wider">Siuuuuuuuuuuu</p>
+                    <h2 id="result-title" class="text-2xl sm:text-3xl font-serif font-extrabold text-slate-900 mt-1">Stage 1</h2>
+                </div>
+
+                <!-- スコアサマリー -->
+                <div class="grid grid-cols-3 gap-3 bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
+                    <div>
+                        <div class="text-xs font-bold text-slate-500">Accuracy Rate</div>
+                        <div class="text-2xl sm:text-3xl font-black text-indigo-950 mt-0.5">
+                            <span id="res-correct">0</span><span class="text-sm font-bold text-slate-400">/<span id="res-total">10</span></span>
+                        </div>
+                    </div>
+                    <div class="border-x border-stone-200">
+                        <div class="text-xs font-bold text-emerald-700">New learned</div>
+                        <div class="text-2xl sm:text-3xl font-black text-emerald-600 mt-0.5">
+                            +<span id="res-promoted">0</span><span class="text-sm font-bold">語</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-rose-700">New unlearned</div>
+                        <div class="text-2xl sm:text-3xl font-black text-rose-600 mt-0.5">
+                            <span id="res-demoted">0</span><span class="text-sm font-bold">語</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 今回の出題単語リスト -->
+                <div class="text-left">
+                    <div class="mb-2 px-1">
+                        <button id="btn-save-all-incorrect" onclick="saveAllIncorrectWords()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold transition">
+                            <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-500"></i>
+                            <span>Put all incorrect answers in Saved words</span>
+                        </button>
+                    </div>
+                    <h3 class="text-xs font-bold text-slate-500 tracking-wider mb-2 px-1">Result</h3>
+                    <div id="result-word-list" class="divide-y divide-stone-100 border border-stone-200 rounded-xl overflow-hidden max-h-80 overflow-y-auto">
+                        <!-- JSで結果リストを描画 -->
+                    </div>
+                </div>
+
+                <!-- アクションボタン -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="switchTab('stages')" class="flex-1 py-3.5 px-4 rounded-xl border-2 border-stone-200 hover:bg-stone-50 font-bold text-slate-700 transition flex items-center justify-center gap-2">
+                        <i data-lucide="grid" class="w-4 h-4"></i>
+                        <span>Back to Home</span>
+                    </button>
+                    <button id="btn-retry-quiz" onclick="retryCurrentQuiz()" class="flex-1 py-3.5 px-4 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold shadow-sm transition flex items-center justify-center gap-2">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>Try Again</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 単語一覧（辞書・進捗確認）画面 ==================== -->
+        <section id="view-dict" class="hidden space-y-4 animate-fade-in">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">収録古文単語一覧</h2>
+                        <p class="text-xs text-slate-500">番号・単語・読み・意味での検索や、習得状況ごとの絞り込みができます</p>
+                    </div>
+                    <div class="text-xs font-bold text-indigo-900 bg-indigo-50 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+                        表示件数: <span id="dict-count">315</span> 語
+                    </div>
+                </div>
+
+                <!-- 検索＆フィルタ -->
+                <div class="flex flex-col md:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input id="dict-search" type="text" oninput="renderDictionary()" placeholder="番号・単語・現代語訳で検索"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50/50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm transition">
+                    </div>
+                    <div class="flex bg-stone-100 p-1 rounded-xl border border-stone-200/80 shrink-0 overflow-x-auto">
+                        <button onclick="setDictFilter('all')" id="filter-all" class="dict-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-950 shadow-sm whitespace-nowrap">All</button>
+                        <button onclick="setDictFilter('checked')" id="filter-checked" class="dict-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 whitespace-nowrap">★Save(<span id="filter-checked-count">0</span>)</button>
+                        <button onclick="setDictFilter('unlearned')" id="filter-unlearned" class="dict-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 whitespace-nowrap">Unlearned</button>
+                        <button onclick="setDictFilter('learning')" id="filter-learning" class="dict-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 whitespace-nowrap">Learning</button>
+                        <button onclick="setDictFilter('mastered')" id="filter-mastered" class="dict-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 whitespace-nowrap">Learned</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 単語リストテーブル -->
+            <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-stone-50 border-b border-stone-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <th class="py-3 px-1.5 sm:px-2 w-9 sm:w-12 text-center">★</th>
+                                <th class="py-3 px-2 sm:px-4 w-12 sm:w-20">No.</th>
+                                <th class="py-3 px-2 sm:px-4 w-28 sm:w-48">古文単語</th>
+                                <th class="py-3 px-2 sm:px-4">現代語訳</th>
+                                <th class="py-3 px-1.5 sm:px-3 w-10 sm:w-14 text-center">状態</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dict-tbody" class="divide-y divide-stone-100 text-sm">
+                            <!-- JSで動的に315語を描画 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- データ引き継ぎ・バックアップモーダル -->
+    <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-stone-200 shadow-xl space-y-4 animate-pop">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                    <i data-lucide="qr-code" class="w-5 h-5 text-indigo-700"></i>
+                    <span>QRコードで保存・引き継ぎ</span>
+                </h3>
+                <button onclick="closeBackupModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-stone-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- QRコード表示エリア -->
+            <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 flex flex-col items-center text-center space-y-2.5">
+                <div class="p-3 rounded-xl shadow-xs border border-stone-200" style="background-color: #ffffff;">
+                    <div id="backup-qr-container" class="flex items-center justify-center"></div>
+                </div>
+                <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                    別のスマホの<span class="font-bold text-indigo-700">標準カメラで撮ってリンクを開く</span>だけで自動復元されます。<br>
+                    同じ端末内ではこの画面をスクショして下のボタンから読み込んでください。
+                </p>
+                <span id="cloud-sync-status" class="text-[11px] font-bold text-slate-400"></span>
+            </div>
+
+            <!-- 画像（スクショ）からQRコードを読み取るボタン -->
+            <div>
+                <input type="file" id="qr-file-input" accept="image/*" onchange="handleQrImageUpload(event)" class="hidden">
+                <button onclick="document.getElementById('qr-file-input').click()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition">
+                    <i data-lucide="image" class="w-4 h-4"></i>
+                    <span>画像（スクショ）からQRコードを読み取る</span>
+                </button>
+            </div>
+
+            <!-- 従来の保存コードでのコピー・復元 -->
+            <details class="pt-1 border-t border-stone-100">
+                <summary class="text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer select-none py-1">
+                    テキストの保存コードでコピー・復元する
+                </summary>
+                <div class="space-y-2.5 pt-2">
+                    <textarea id="backup-code-box" rows="2" placeholder="引き継ぎ時はここに保存コードを貼り付けて「コードから復元」を押してください" class="w-full p-2.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-mono text-slate-700 focus:bg-white focus:border-indigo-500 outline-none"></textarea>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="copyBackupCode()" class="py-2.5 px-3 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>保存コードをコピー</span>
+                        </button>
+                        <button onclick="restoreFromBackupCode()" class="py-2.5 px-3 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="upload" class="w-4 h-4"></i>
+                            <span>コードから復元</span>
+                        </button>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- クイズ中断確認モーダル -->
+    <div id="quit-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 border border-stone-200 shadow-xl space-y-4 animate-pop">
+            <div class="flex items-center gap-2.5 text-rose-600">
+                <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+                <h3 class="font-bold text-base text-slate-900">げに、やめむとするか？</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Your data will be deleted, and 5 points will be deducted. You should keep doing it.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button onclick="closeQuitConfirmModal()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+                    続く(Goat)
+                </button>
+                <button onclick="confirmQuitQuiz()" class="py-2.5 px-3 rounded-xl border border-stone-200 hover:bg-stone-50 text-slate-700 font-bold text-xs transition">
+                    やむ(Wimp)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 animate-pop">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-msg">保存しました</span>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        window.cloudSync = {
+            enabled: false,
+            db: null,
+            userId: null,
+            appId: typeof __app_id !== 'undefined' ? __app_id : 'kobun-315-app',
+            async init() {
+                try {
+                    if (typeof __firebase_config === 'undefined') return;
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    const auth = getAuth(app);
+                    this.db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    if (!auth.currentUser) return;
+                    this.userId = auth.currentUser.uid;
+                    this.enabled = true;
+
+                    const docRef = doc(this.db, 'artifacts', this.appId, 'users', this.userId, 'kobun315', 'state');
+                    const snap = await getDoc(docRef);
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data.progress) {
+                            Object.assign(window.userProgressRef, data.progress);
+                        }
+                        if (data.checked) {
+                            Object.assign(window.checkedWordsRef, data.checked);
+                        }
+                        if (typeof window.onCloudLoaded === 'function') {
+                            window.onCloudLoaded();
+                        }
+                    }
+                    const statusEl = document.getElementById('cloud-sync-status');
+                    if (statusEl) statusEl.textContent = 'クラウド自動保存: 有効';
+                } catch (e) {
+                    console.warn('Cloud sync unavailable in this embed context:', e);
+                }
+            },
+            async save(progressObj, checkedObj) {
+                if (!this.enabled || !this.db || !this.userId) return;
+                try {
+                    const docRef = doc(this.db, 'artifacts', this.appId, 'users', this.userId, 'kobun315', 'state');
+                    await setDoc(docRef, {
+                        progress: progressObj,
+                        checked: checkedObj,
+                        updatedAt: Date.now()
+                    });
+                } catch (e) {
+                    console.warn('Cloud save failed:', e);
+                }
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            window.cloudSync.init();
+        });
+    </script>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. 『古典単語315』No.1〜315 完全準拠データ
+         *    （全315語 / 10語×31ステージ + 5語×1ステージ = 32ステージ）
+         * ============================================================================
+         */
+        const KOBUN_WORDS = [
+            // --- Stage 1 (No.1〜10) ---
+            { id: 1, chapter: "Unit 1", word: "見る", reading: "みる", meaning: "①思う　②関係を結ぶ　③面倒を見る" },
+            { id: 2, chapter: "Unit 1", word: "見す", reading: "みす", meaning: "①結婚させる" },
+            { id: 3, chapter: "Unit 1", word: "見ゆ", reading: "みゆ", meaning: "①見える・思われる　②見せる　③結婚する" },
+            { id: 4, chapter: "Unit 1", word: "かいまみる", reading: "かいまみる", meaning: "①のぞき見る" },
+            { id: 5, chapter: "Unit 1", word: "よばふ", reading: "よばふ", meaning: "①呼び続ける　②求婚する" },
+            { id: 6, chapter: "Unit 1", word: "好く", reading: "すく", meaning: "①風流を好む" },
+            { id: 7, chapter: "Unit 1", word: "わたる", reading: "わたる", meaning: "①通る　②いらっしゃる　③続ける　④一面に" },
+            { id: 8, chapter: "Unit 1", word: "ありく", reading: "ありく", meaning: "①歩き回る・出歩く　②あちこちで〜してまわる　③〜しつづける" },
+            { id: 9, chapter: "Unit 1", word: "おこなふ", reading: "おこなふ", meaning: "①仏道修行をする・勤行する" },
+            { id: 10, chapter: "Unit 1", word: "悩む", reading: "なやむ", meaning: "①病気になる・病気で苦しむ・患う　②苦労する" },
+
+            // --- Stage 2 (No.11〜20) ---
+            { id: 11, chapter: "Unit 1", word: "おこたる", reading: "おこたる", meaning: "①病気が回復する　②油断する" },
+            { id: 12, chapter: "Unit 1", word: "おくる", reading: "おくる", meaning: "①人に先立たれる・死に遅れる　②怠る・乏しい" },
+            { id: 13, chapter: "Unit 1", word: "ながむ", reading: "ながむ", meaning: "①もの思いに沈む・ぼんやり見る　②詩歌を口ずさむ・作る" },
+            { id: 14, chapter: "Unit 1", word: "ときめく", reading: "ときめく", meaning: "①寵愛を受ける・かわいがられる　②時流に乗って栄える" },
+            { id: 15, chapter: "Unit 1", word: "かしづく", reading: "かしづく", meaning: "①大事に養い育てる　②大切に世話をする" },
+            { id: 16, chapter: "Unit 2", word: "めづ", reading: "めづ", meaning: "①愛する・好む・気に入る　②ほめる・感嘆する・賞美する" },
+            { id: 17, chapter: "Unit 2", word: "おどろく", reading: "おどろく", meaning: "①目を覚ます　②はっと気づく　③おどろく・びっくりする" },
+            { id: 18, chapter: "Unit 2", word: "こうず", reading: "こうず", meaning: "①疲れる・苦しい　②悩む・困る・つらく感じる" },
+            { id: 19, chapter: "Unit 2", word: "おぼゆ", reading: "おぼゆ", meaning: "①思われる・そのような気がする　②思い出す・思い出される　③似る・似ている" },
+            { id: 20, chapter: "Unit 2", word: "聞こゆ", reading: "きこゆ", meaning: "①聞こえる・耳に入る　②うわさされる・評判になる　③理解される・わけがわかる" },
+
+            // --- Stage 3 (No.21〜30) ---
+            { id: 21, chapter: "Unit 2", word: "まもる・まぼる", reading: "まもる・まぼる", meaning: "①じっと見つめる" },
+            { id: 22, chapter: "Unit 2", word: "たのむ", reading: "たのむ", meaning: "①あてにする・頼りにする・期待する　②あてにさせる・頼りにさせる" },
+            { id: 23, chapter: "Unit 2", word: "かづく", reading: "かづく", meaning: "①かぶる　②いただく　③かぶせる・与える" },
+            { id: 24, chapter: "Unit 2", word: "ののしる", reading: "ののしる", meaning: "①大声を出す・大声で騒ぐ　②評判になる・噂になる　③勢いが盛んである・羽振りをきかす" },
+            { id: 25, chapter: "Unit 2", word: "やる", reading: "やる", meaning: "①（人を）行かせる・（物を）送る　②〜しきれない・最後まで〜ない" },
+            { id: 26, chapter: "Unit 2", word: "いらふ", reading: "いらふ", meaning: "①答える・返事する" },
+            { id: 27, chapter: "Unit 2", word: "にほふ", reading: "にほふ", meaning: "①美しく映える・美しく輝く　②香りがする" },
+            { id: 28, chapter: "Unit 2", word: "あきらむ", reading: "あきらむ", meaning: "①明らかにする・はっきりさせる" },
+            { id: 29, chapter: "Unit 2", word: "ねんず", reading: "ねんず", meaning: "①我慢する　②祈る" },
+            { id: 30, chapter: "Unit 2", word: "まうく", reading: "まうく", meaning: "①準備する・用意する" },
+
+            // --- Stage 4 (No.31〜40) ---
+            { id: 31, chapter: "Unit 3", word: "ゐる", reading: "ゐる", meaning: "①座る　②じっとしている・留まる　③（〜し）ている　④連れていく・伴う" },
+            { id: 32, chapter: "Unit 3", word: "具す", reading: "ぐす", meaning: "①伴う・連れる・添える" },
+            { id: 33, chapter: "Unit 3", word: "経", reading: "ふ", meaning: "①たつ（経過する）　②通る（経由する）" },
+            { id: 34, chapter: "Unit 3", word: "さる", reading: "さる", meaning: "①避ける　②（時期が）くる・（そのときに）なる　③立ち去る・過ぎ去る" },
+            { id: 35, chapter: "Unit 3", word: "ものす", reading: "ものす", meaning: "①（ものごとを）する　②いらっしゃる" },
+            { id: 36, chapter: "Unit 3", word: "ならふ", reading: "ならふ", meaning: "①慣れる・習慣となる　②親しくなる・なじむ" },
+            { id: 37, chapter: "Unit 3", word: "しのぶ", reading: "しのぶ", meaning: "①がまんする・気持をこらえる　②人目につかないようにする　③思い出す・恋い慕う" },
+            { id: 38, chapter: "Unit 3", word: "わぶ", reading: "わぶ", meaning: "①困る・嘆く・つらく思う・思い悩む　②〜しかねる・容易に〜できない" },
+            { id: 39, chapter: "Unit 3", word: "をかし", reading: "をかし", meaning: "①すばらしい・興味深い　②おかしい・こっけいだ" },
+            { id: 40, chapter: "Unit 3", word: "よろし", reading: "よろし", meaning: "①悪くはない・すばらしい　②普通だ・たいしたことはない" },
+
+            // --- Stage 5 (No.41〜50) ---
+            { id: 41, chapter: "Unit 3", word: "ありがたし", reading: "ありがたし", meaning: "①めったにない・まれである・珍しい　②すばらしい" },
+            { id: 42, chapter: "Unit 3", word: "つきづきし", reading: "つきづきし", meaning: "①似つかわしい・ふさわしい" },
+            { id: 43, chapter: "Unit 3", word: "なまめかし", reading: "なまめかし", meaning: "①上品だ・優美である　②若々しい・みずみずしい" },
+            { id: 44, chapter: "Unit 3", word: "めでたし", reading: "めでたし", meaning: "①すばらしい・立派だ・すぐれている" },
+            { id: 45, chapter: "Unit 3", word: "うるはし", reading: "うるはし", meaning: "①きちんとしている・整っている・端正である　②美しい・見事だ" },
+            { id: 46, chapter: "Unit 4", word: "やむごとなし", reading: "やむごとなし", meaning: "①高貴だ・尊い　②格別だ・並々でない・優れている" },
+            { id: 47, chapter: "Unit 4", word: "おとなし", reading: "おとなし", meaning: "①大人らしい・大人びている　②思慮分別がある・落ち着いている　③穏やかだ・素直だ" },
+            { id: 48, chapter: "Unit 4", word: "ゆかし", reading: "ゆかし", meaning: "①見たい・聞きたい・知りたい・心ひかれる　②恋しい・なつかしい・慕わしい" },
+            { id: 49, chapter: "Unit 4", word: "なつかし", reading: "なつかし", meaning: "①親しみ深い・心ひかれる" },
+            { id: 50, chapter: "Unit 4", word: "はづかし", reading: "はづかし", meaning: "①恥ずかしい・きまりが悪い・気がひける　②立派だ・すぐれている" },
+
+            // --- Stage 6 (No.51〜60) ---
+            { id: 51, chapter: "Unit 4", word: "こころにくし", reading: "こころにくし", meaning: "①奥ゆかしい・上品だ・心ひかれる" },
+            { id: 52, chapter: "Unit 4", word: "うつくし", reading: "うつくし", meaning: "①かわいい・いとしい　②美しい" },
+            { id: 53, chapter: "Unit 4", word: "かなし", reading: "かなし", meaning: "①いとしい・かわいい　②悲しい・あわれだ・残念だ" },
+            { id: 54, chapter: "Unit 4", word: "らうたし", reading: "らうたし", meaning: "①かわいい・いじらしい" },
+            { id: 55, chapter: "Unit 4", word: "めやすし", reading: "めやすし", meaning: "①（見た目の）感じがよい・見苦しくない" },
+            { id: 56, chapter: "Unit 4", word: "あやし", reading: "あやし", meaning: "①不思議だ・神秘的だ　②身分が低い・卑しい　③粗末だ・みすぼらしい" },
+            { id: 57, chapter: "Unit 4", word: "くちをし", reading: "くちをし", meaning: "①残念だ・いやだ・なさけない" },
+            { id: 58, chapter: "Unit 4", word: "あたらし", reading: "あたらし", meaning: "①惜しい・もったいない・つまらない" },
+            { id: 59, chapter: "Unit 4", word: "むつかし", reading: "むつかし", meaning: "①不快だ・わずらわしい・うっとうしい　②気味が悪い・恐ろしい" },
+            { id: 60, chapter: "Unit 4", word: "つれなし", reading: "つれなし", meaning: "①平然としている・平気だ・素知らぬ顔をしている　②冷淡だ・薄情だ・無関心である" },
+
+            // --- Stage 7 (No.61〜70) ---
+            { id: 61, chapter: "Unit 5", word: "なめし", reading: "なめし", meaning: "①無礼だ・無作法だ" },
+            { id: 62, chapter: "Unit 5", word: "おどろおどろし", reading: "おどろおどろし", meaning: "①大げさだ・仰々しい　②気味が悪い・恐ろしい" },
+            { id: 63, chapter: "Unit 5", word: "憂し", reading: "うし", meaning: "①つらい・いやだ・憂鬱だ・憎い" },
+            { id: 64, chapter: "Unit 5", word: "びんなし", reading: "びんなし", meaning: "①不都合だ・具合が悪い　②気の毒だ・かわいそうだ" },
+            { id: 65, chapter: "Unit 5", word: "いとほし", reading: "いとほし", meaning: "①気の毒だ・かわいそうだ　②いとしい・かわいい・いじらしい" },
+            { id: 66, chapter: "Unit 5", word: "いはけなし", reading: "いはけなし", meaning: "①幼い・あどけない・子どもっぽい・幼稚である" },
+            { id: 67, chapter: "Unit 5", word: "さうざうし", reading: "さうざうし", meaning: "①もの足りない・さびしい・飽き足りない" },
+            { id: 68, chapter: "Unit 5", word: "すさまじ", reading: "すさまじ", meaning: "①興ざめだ・おもしろくない・魅力がない　②殺風景だ・寒々としている・荒涼としている" },
+            { id: 69, chapter: "Unit 5", word: "つらし", reading: "つらし", meaning: "①薄情だ・冷淡だ・思いやりがない　②つらい・耐えがたい" },
+            { id: 70, chapter: "Unit 5", word: "ところせし", reading: "ところせし", meaning: "①窮屈だ・仰々しい　②気詰まりだ" },
+
+            // --- Stage 8 (No.71〜80) ---
+            { id: 71, chapter: "Unit 5", word: "うしろめたし", reading: "うしろめたし", meaning: "①気がかりだ・不安だ・心もとない" },
+            { id: 72, chapter: "Unit 5", word: "わりなし", reading: "わりなし", meaning: "①道理に合わない・ひどい・無理やりだ　②しかたがない・どうしようもない　③苦しい・つらい・困っている" },
+            { id: 73, chapter: "Unit 5", word: "本意なし", reading: "ほいなし", meaning: "①不本意だ・残念だ・がっかりだ・物足りない" },
+            { id: 74, chapter: "Unit 5", word: "あさまし", reading: "あさまし", meaning: "①驚くほどだ・意外だ　②あきれるほどだ・がっかりだ　③情けない・嘆かわしい" },
+            { id: 75, chapter: "Unit 5", word: "めざまし", reading: "めざまし", meaning: "①気にくわない・目障りだ　②すばらしい・立派だ・目が覚めるほどすばらしい" },
+            { id: 76, chapter: "Unit 6", word: "いみじ", reading: "いみじ", meaning: "①とてもよい・素晴らしい・立派だ　②とても悪い・ひどい・恐ろしい　③とても・甚だしく" },
+            { id: 77, chapter: "Unit 6", word: "ゆゆし", reading: "ゆゆし", meaning: "①不吉だ・縁起が悪い・気味が悪い・恐ろしい　②とてもよい・すばらしい　③とても・甚だしく" },
+            { id: 78, chapter: "Unit 6", word: "やさし", reading: "やさし", meaning: "①恥ずかしい・きまり悪い　②優美だ・上品だ・風流だ　③けなげだ・殊勝だ・感心だ" },
+            { id: 79, chapter: "Unit 6", word: "しるし", reading: "しるし", meaning: "①はっきりとわかる・顕著だ　②〜のとおりに・予想通りだ" },
+            { id: 80, chapter: "Unit 6", word: "とし", reading: "とし", meaning: "①早い・速い" },
+
+            // --- Stage 9 (No.81〜90) ---
+            { id: 81, chapter: "Unit 6", word: "ゆくりなし", reading: "ゆくりなし", meaning: "①突然だ・思いがけない" },
+            { id: 82, chapter: "Unit 6", word: "おぼつかなし", reading: "おぼつかなし", meaning: "①はっきりしない・ぼんやりしている　②気がかりだ・不安だ・疑わしい　③待ち遠しい・じれったい" },
+            { id: 83, chapter: "Unit 6", word: "心もとなし", reading: "こころもとなし", meaning: "①はっきりしない・かすかだ　②気がかりだ・不安だ　③待ち遠しい・じれったい" },
+            { id: 84, chapter: "Unit 6", word: "あはれなり", reading: "あはれなり", meaning: "①しみじみと心に深く感じられる" },
+            { id: 85, chapter: "Unit 6", word: "つれづれなり", reading: "つれづれなり", meaning: "①退屈である　②ものさびしい" },
+            { id: 86, chapter: "Unit 6", word: "すずろなり・そぞろなり", reading: "すずろなり・そぞろなり", meaning: "①なんということもない　②思いがけない　③むやみやたらだ" },
+            { id: 87, chapter: "Unit 6", word: "まめなり・まめやかなり", reading: "まめなり・まめやかなり", meaning: "①まじめである・誠実である　②実用的である・実際的なさま" },
+            { id: 88, chapter: "Unit 6", word: "あだなり", reading: "あだなり", meaning: "①はかない・頼りにならない・もろい　②誠実さがない・浮ついている・浮気だ" },
+            { id: 89, chapter: "Unit 6", word: "いたづらなり", reading: "いたづらなり", meaning: "①役に立たない・むだだ・かいがない　②むなしい・はかない" },
+            { id: 90, chapter: "Unit 6", word: "優なり", reading: "いうなり", meaning: "①優れている・すばらしく立派だ　②上品で美しい・優雅である" },
+
+            // --- Stage 10 (No.91〜100) ---
+            { id: 91, chapter: "Unit 7", word: "あてなり", reading: "あてなり", meaning: "①高貴である・身分が高い　②気品がある・上品である" },
+            { id: 92, chapter: "Unit 7", word: "あからさまなり", reading: "あからさまなり", meaning: "①ほんのちょっと・一時的に　②ほんの・少しも・まったく" },
+            { id: 93, chapter: "Unit 7", word: "みそかなり", reading: "みそかなり", meaning: "①ひそかに・こっそりと" },
+            { id: 94, chapter: "Unit 7", word: "おろかなり", reading: "おろかなり", meaning: "①いい加減だ・疎略だ　②並ひととおりだ　③〜という言葉では言い表せない" },
+            { id: 95, chapter: "Unit 7", word: "をこなり", reading: "をこなり", meaning: "①愚かだ・まぬけだ・ばかばかしい" },
+            { id: 96, chapter: "Unit 7", word: "むげなり", reading: "むげなり", meaning: "①ひどい・最低だ・最悪だ　②むやみに・ひどく　③身分が低い" },
+            { id: 97, chapter: "Unit 7", word: "なかなかなり", reading: "なかなかなり", meaning: "①中途半端だ・不十分だ　②かえってしないほうがよい・なまじっか" },
+            { id: 98, chapter: "Unit 7", word: "消息", reading: "せうそこ", meaning: "①手紙　②訪問の申し入れ・訪問のあいさつ" },
+            { id: 99, chapter: "Unit 7", word: "手", reading: "て", meaning: "①文字・筆跡　②演奏法・曲　③手段・方法・やり方　④傷・負傷" },
+            { id: 100, chapter: "Unit 7", word: "文", reading: "ふみ", meaning: "①手紙　②漢詩・漢文・漢字" },
+
+            // --- Stage 11 (No.101〜110) ---
+            { id: 101, chapter: "Unit 7", word: "あそび", reading: "あそび", meaning: "①遊び　②管弦の遊び" },
+            { id: 102, chapter: "Unit 7", word: "うへ", reading: "うへ", meaning: "①帝・天皇　②奥様　③〜のこと" },
+            { id: 103, chapter: "Unit 7", word: "おほやけ", reading: "おほやけ", meaning: "①朝廷・政府　②帝　③公的なこと" },
+            { id: 104, chapter: "Unit 7", word: "うち", reading: "うち", meaning: "①内部　②宮中・内裏　③帝・天皇" },
+            { id: 105, chapter: "Unit 7", word: "御前", reading: "おまへ", meaning: "①御前・お側　②貴人への敬称" },
+            { id: 106, chapter: "Unit 8", word: "みゆき", reading: "みゆき", meaning: "①（帝や上皇の）お出かけ・お出まし" },
+            { id: 107, chapter: "Unit 8", word: "たより", reading: "たより", meaning: "①生活のよりどころ・頼みにできるもの　②つて・縁故・手づる　③よい機会・ついで" },
+            { id: 108, chapter: "Unit 8", word: "物語", reading: "ものがたり", meaning: "①世間話・雑談　②物語" },
+            { id: 109, chapter: "Unit 8", word: "ためし", reading: "ためし", meaning: "①前例・先例" },
+            { id: 110, chapter: "Unit 8", word: "いそぎ", reading: "いそぎ", meaning: "①急なこと・急用　②支度・準備" },
+
+            // --- Stage 12 (No.111〜120) ---
+            { id: 111, chapter: "Unit 8", word: "用意", reading: "ようい", meaning: "①気配り・心遣い・配慮　②容貌・顔立ち" },
+            { id: 112, chapter: "Unit 8", word: "かたち", reading: "かたち", meaning: "①形・外見・外形　②容貌・顔立ち" },
+            { id: 113, chapter: "Unit 8", word: "かげ", reading: "かげ", meaning: "①形・外見・姿　②陰・物陰" },
+            { id: 114, chapter: "Unit 8", word: "けしき", reading: "けしき", meaning: "①様子・ありさま　②顔色・機嫌・態度・そぶり　③意向・意中・内意" },
+            { id: 115, chapter: "Unit 8", word: "こころざし", reading: "こころざし", meaning: "①意志・意向・心が向かうところ　②愛情・好意・誠意　③お礼の贈り物・謝礼" },
+            { id: 116, chapter: "Unit 8", word: "本意", reading: "ほい", meaning: "①本来の意志・かねてからの願い" },
+            { id: 117, chapter: "Unit 8", word: "こと", reading: "こと", meaning: "①言葉・言語　②和歌" },
+            { id: 118, chapter: "Unit 8", word: "わざ", reading: "わざ", meaning: "①こと（事）・行い　②葬儀・法事" },
+            { id: 119, chapter: "Unit 8", word: "よろづ", reading: "よろづ", meaning: "①多くの数・さまざま・万事　②何ごとにつけても・すべてにわたって" },
+            { id: 120, chapter: "Unit 8", word: "ことわり", reading: "ことわり", meaning: "①道理・筋道" },
+
+            // --- Stage 13 (No.121〜130) ---
+            { id: 121, chapter: "Unit 9", word: "ひがこと・ひがごと", reading: "ひがこと・ひがごと", meaning: "①間違い・誤り" },
+            { id: 122, chapter: "Unit 9", word: "そらごと", reading: "そらごと", meaning: "①嘘・偽り・作りごと" },
+            { id: 123, chapter: "Unit 9", word: "しるし", reading: "しるし", meaning: "①効き目・効果　②霊験・ご利益　③前兆・きざし" },
+            { id: 124, chapter: "Unit 9", word: "料", reading: "れう", meaning: "①ため・（何かの）ためのもの" },
+            { id: 125, chapter: "Unit 9", word: "禄", reading: "ろく", meaning: "①ほうび" },
+            { id: 126, chapter: "Unit 9", word: "としごろ", reading: "としごろ", meaning: "①数年・数年来・長年" },
+            { id: 127, chapter: "Unit 9", word: "つとめて", reading: "つとめて", meaning: "①早朝・朝　②翌朝" },
+            { id: 128, chapter: "Unit 9", word: "世・世の中", reading: "よ・よのなか", meaning: "①世の中・世間　②人間関係・男女の仲・夫婦の仲　③一生・御代" },
+            { id: 129, chapter: "Unit 9", word: "いかで・いかでか", reading: "いかで・いかでか", meaning: "①どうして・どのように〜だろうか　②どうして〜だろうか、いや、〜ない　③なんとかして" },
+            { id: 130, chapter: "Unit 9", word: "いかが・いかに", reading: "いかが・いかに", meaning: "①どのように・どうして〜だろうか　②どうして〜だろうか、いや〜ない　③どんなにか・どれほど" },
+
+            // --- Stage 14 (No.131〜140) ---
+            { id: 131, chapter: "Unit 9", word: "など・などか・などて", reading: "など・などか・などて", meaning: "①なぜ・どうして〜か" },
+            { id: 132, chapter: "Unit 9", word: "いつしか", reading: "いつしか", meaning: "①いつの間にか・早くも　②（できるだけ）早く" },
+            { id: 133, chapter: "Unit 9", word: "おのづから", reading: "おのづから", meaning: "①自然と・ひとりで　②偶然・たまたま　③万一・もしかして" },
+            { id: 134, chapter: "Unit 9", word: "なほ", reading: "なほ", meaning: "①依然としてやはり　②なんといってもやはり・それでもやはり　③さらに・いっそう・ますます" },
+            { id: 135, chapter: "Unit 9", word: "いとど", reading: "いとど", meaning: "①いっそう・ますます　②そのうえさらに・ただでさえ・そうでなくとも" },
+            { id: 136, chapter: "Unit 10", word: "げに", reading: "げに", meaning: "①本当に・なるほど" },
+            { id: 137, chapter: "Unit 10", word: "かく", reading: "かく", meaning: "①こう・このように" },
+            { id: 138, chapter: "Unit 10", word: "さ", reading: "さ", meaning: "①そう・そのように" },
+            { id: 139, chapter: "Unit 10", word: "しか", reading: "しか", meaning: "①そう・そのように" },
+            { id: 140, chapter: "Unit 10", word: "と", reading: "と", meaning: "①そのように・あのように" },
+
+            // --- Stage 15 (No.141〜150) ---
+            { id: 141, chapter: "Unit 10", word: "やがて", reading: "やがて", meaning: "①そのまま・引き続いて　②すぐに・すぐさま・ただちに" },
+            { id: 142, chapter: "Unit 10", word: "すなはち", reading: "すなはち", meaning: "①すぐに・ただちに・即刻　②つまり・言い換えれば" },
+            { id: 143, chapter: "Unit 10", word: "やうやう", reading: "やうやう", meaning: "①しだいに・だんだんと　②やっと・かろうじて" },
+            { id: 144, chapter: "Unit 10", word: "やをら・やはら", reading: "やをら・やはら", meaning: "①そっと・静かに・おもむろに" },
+            { id: 145, chapter: "Unit 10", word: "なかなか（に）", reading: "なかなか", meaning: "①なまじ・なまじっか　②かえって・むしろ" },
+            { id: 146, chapter: "Unit 10", word: "さすがに", reading: "さすがに", meaning: "①そうはいってもやはり　②なんといってもやはり" },
+            { id: 147, chapter: "Unit 10", word: "かたみに", reading: "かたみに", meaning: "①お互いに・かわるがわる" },
+            { id: 148, chapter: "Unit 10", word: "うたて", reading: "うたて", meaning: "①不快に・いやな感じに　②気味悪く・異様に妖しく　③情けない・いやだ" },
+            { id: 149, chapter: "Unit 10", word: "なべて", reading: "なべて", meaning: "①一般に・すべて・みな同様に　②並一通り・普通・平凡" },
+            { id: 150, chapter: "Unit 10", word: "わざと", reading: "わざと", meaning: "①わざわざ　②特に・とりわけ・格別に　③正式な・本格的な" },
+
+            // --- Stage 16 (No.151〜160) ---
+            { id: 151, chapter: "Unit 11", word: "あまた", reading: "あまた", meaning: "①たくさん・数多く" },
+            { id: 152, chapter: "Unit 11", word: "ここら・そこら", reading: "ここら・そこら", meaning: "①たくさん・数多く　②たいそう・はなはだしく" },
+            { id: 153, chapter: "Unit 11", word: "え", reading: "え", meaning: "①（打消を伴って）〜することができない" },
+            { id: 154, chapter: "Unit 11", word: "な〜そ", reading: "な〜そ", meaning: "①〜するな・〜しないでくれ・〜してはならない" },
+            { id: 155, chapter: "Unit 11", word: "おほかた", reading: "おほかた", meaning: "①まったく・少しも・決して（〜ない）　②だいたい・概して" },
+            { id: 156, chapter: "Unit 11", word: "さらに", reading: "さらに", meaning: "①まったく・少しも・決して（〜ない）　②実に" },
+            { id: 157, chapter: "Unit 11", word: "世に", reading: "よに", meaning: "①まったく・少しも・決して（〜ない）　②実に・非常に" },
+            { id: 158, chapter: "Unit 11", word: "絶えて", reading: "たえて", meaning: "①まったく・少しも・決して（〜ない）" },
+            { id: 159, chapter: "Unit 11", word: "つゆ", reading: "つゆ", meaning: "①まったく・少しも・決して（〜ない）" },
+            { id: 160, chapter: "Unit 11", word: "ゆめ・ゆめゆめ", reading: "ゆめ・ゆめゆめ", meaning: "①まったく・少しも・決して（〜ない）　②決して（〜するな）" },
+
+            // --- Stage 17 (No.161〜170) ---
+            { id: 161, chapter: "Unit 11", word: "つやつや", reading: "つやつや", meaning: "①まったく・少しも・決して（〜ない）" },
+            { id: 162, chapter: "Unit 11", word: "をさをさ", reading: "をさをさ", meaning: "①ほとんど（〜ない）" },
+            { id: 163, chapter: "Unit 11", word: "よも", reading: "よも", meaning: "①まさか（〜ないだろう）" },
+            { id: 164, chapter: "Unit 11", word: "あなかしこ", reading: "あなかしこ", meaning: "①決して（〜するな）" },
+            { id: 165, chapter: "Unit 11", word: "ためらふ", reading: "ためらふ", meaning: "①気持ちを静める・体を休める・病勢を落ち着かせる　②迷ってぐずぐずする・躊躇する・ためらう" },
+            { id: 166, chapter: "Unit 12", word: "やすらふ", reading: "やすらふ", meaning: "①気持ちを静める・身体を休める・病勢を落ち着かせる　②迷ってぐずぐずする・躊躇する・ためらう" },
+            { id: 167, chapter: "Unit 12", word: "かたらふ", reading: "かたらふ", meaning: "①親しく語る・語り合う　②立ち止まる・休息する　③契る・夫婦の関係を結ぶ　④相談する・仲間に引き入れる" },
+            { id: 168, chapter: "Unit 12", word: "住む", reading: "すむ", meaning: "①住む　②（女のもとに）通う・通ってともに暮らす" },
+            { id: 169, chapter: "Unit 12", word: "やむ", reading: "やむ", meaning: "①そのままになる・終わる　②気持がおさまる・なおる" },
+            { id: 170, chapter: "Unit 12", word: "うつろふ", reading: "うつろふ", meaning: "①移り行く　②変わってゆく・色あせる　③心変わりする" },
+
+            // --- Stage 18 (No.171〜180) ---
+            { id: 171, chapter: "Unit 12", word: "見出だす", reading: "みいだす", meaning: "①外を見る　②見つけ出す" },
+            { id: 172, chapter: "Unit 12", word: "もてなす", reading: "もてなす", meaning: "①振る舞う　②処理する・待遇する・取り扱う・世話をする　③もてはやす・大切にする・優遇する" },
+            { id: 173, chapter: "Unit 12", word: "あつかふ", reading: "あつかふ", meaning: "①面倒を見る・世話をする・看病する　②もてあます" },
+            { id: 174, chapter: "Unit 12", word: "あくがる", reading: "あくがる", meaning: "①さまよう・うわの空になる　②さまよい歩く・浮かれ出る" },
+            { id: 175, chapter: "Unit 12", word: "あふ", reading: "あふ", meaning: "①結婚する・男女が契る　②たえられない・我慢できない　③〜しきれない　④かまわないだろう" },
+            { id: 176, chapter: "Unit 12", word: "しほたる", reading: "しほたる", meaning: "①涙を流す・涙で袖が濡れる" },
+            { id: 177, chapter: "Unit 12", word: "かきくらす", reading: "かきくらす", meaning: "①空を暗くする・あたり一面を暗くする　②心を暗くする・悲しみにくれる" },
+            { id: 178, chapter: "Unit 12", word: "まどふ", reading: "まどふ", meaning: "①迷う・悩む・途方にくれる・うろたえる・心が乱れる　②ひどく〜する" },
+            { id: 179, chapter: "Unit 12", word: "たばかる", reading: "たばかる", meaning: "①考えをめぐらす・工夫する　②だます・たくらむ" },
+            { id: 180, chapter: "Unit 12", word: "すさぶ", reading: "すさぶ", meaning: "①興じる・楽しむ・気の向くまま　②（なにかを）する・慰みに（なにかを）する" },
+
+            // --- Stage 19 (No.181〜190) ---
+            { id: 181, chapter: "Unit 13", word: "すまふ", reading: "すまふ", meaning: "①抵抗する・争う・さからう　②辞退する・断る・いやがる" },
+            { id: 182, chapter: "Unit 13", word: "まねぶ", reading: "まねぶ", meaning: "①まねる　②伝える・書き記す・学習する" },
+            { id: 183, chapter: "Unit 13", word: "ねぶ", reading: "ねぶ", meaning: "①年をとる・成長する・ふける　②大人びる・ませる" },
+            { id: 184, chapter: "Unit 13", word: "おきつ", reading: "おきつ", meaning: "①指図する・命令する　②計画する・決めておく・処理する　③取り扱う・取り計らう" },
+            { id: 185, chapter: "Unit 13", word: "うれふ", reading: "うれふ", meaning: "①訴える・不平を言う" },
+            { id: 186, chapter: "Unit 13", word: "むすぶ", reading: "むすぶ", meaning: "①作る・できる　②契る・約束する・安否を問う　③（水などを）すくう" },
+            { id: 187, chapter: "Unit 13", word: "とぶらふ", reading: "とぶらふ", meaning: "①訪ねる・尋ねる・探し求める　②見舞う　③弔う・供養する" },
+            { id: 188, chapter: "Unit 13", word: "やつす", reading: "やつす", meaning: "①目立たない服装にする・質素にする・みすぼらしくする　②出家する" },
+            { id: 189, chapter: "Unit 13", word: "さはる", reading: "さはる", meaning: "①差し障る・差し支える・妨げられる" },
+            { id: 190, chapter: "Unit 13", word: "かしこまる", reading: "かしこまる", meaning: "①恐縮する・恐縮して正座する・お礼を申し上げる・謹慎する" },
+
+            // --- Stage 20 (No.191〜200) ---
+            { id: 191, chapter: "Unit 13", word: "かこつ", reading: "かこつ", meaning: "①嘆く・不平を言う" },
+            { id: 192, chapter: "Unit 13", word: "わく", reading: "わく", meaning: "①分ける・区別する　②理解する・識別する" },
+            { id: 193, chapter: "Unit 13", word: "つつむ", reading: "つつむ", meaning: "①遠慮する・はばかる" },
+            { id: 194, chapter: "Unit 13", word: "あらまほし", reading: "あらまほし", meaning: "①理想的だ・望ましい" },
+            { id: 195, chapter: "Unit 13", word: "らうらうじ", reading: "らうらうじ", meaning: "①巧みだ・もの慣れている・気がきいている・配慮が行き届いている　②上品だ・うつくしい" },
+            { id: 196, chapter: "Unit 14", word: "うるせし", reading: "うるせし", meaning: "①賢い・優れている　②巧みだ・優れている" },
+            { id: 197, chapter: "Unit 14", word: "はかばかし", reading: "はかばかし", meaning: "①しっかりしている・きちんとしている　②はっきりしている" },
+            { id: 198, chapter: "Unit 14", word: "をさをさし", reading: "をさをさし", meaning: "①しっかりしている　②大人びている" },
+            { id: 199, chapter: "Unit 14", word: "さうなし", reading: "さうなし", meaning: "①比べるものがない・すばらしい" },
+            { id: 200, chapter: "Unit 14", word: "くまなし", reading: "くまなし", meaning: "①暗いところがない・影がない　②何でも知っている・行きとどいている" },
+
+            // --- Stage 21 (No.201〜210) ---
+            { id: 201, chapter: "Unit 14", word: "ずちなし", reading: "ずちなし", meaning: "①どうしようもない・手のうちようがない・困り果てる" },
+            { id: 202, chapter: "Unit 14", word: "さがなし", reading: "さがなし", meaning: "①意地が悪い・口やかましい　②いたずらだ" },
+            { id: 203, chapter: "Unit 14", word: "あいなし", reading: "あいなし", meaning: "①気に入らない・つまらない・不都合である　②なんとなく・わけもなく・むやみに" },
+            { id: 204, chapter: "Unit 14", word: "まさなし", reading: "まさなし", meaning: "①よくない・見苦しい・常識はずれである　②予想外だ・思いもかけない・びっくりだ" },
+            { id: 205, chapter: "Unit 14", word: "はかなし", reading: "はかなし", meaning: "①頼りない・むなしい・はかない　②ちょっとしたことだ・取るに足りない・たわいない" },
+            { id: 206, chapter: "Unit 14", word: "こころづきなし", reading: "こころづきなし", meaning: "①気にくわない・好感がもてない・心ひかれない" },
+            { id: 207, chapter: "Unit 14", word: "あへなし", reading: "あへなし", meaning: "①期待はずれだ・落胆している・張り合いがない　②はかない・どうしようもない" },
+            { id: 208, chapter: "Unit 14", word: "おほけなし", reading: "おほけなし", meaning: "①身のほど知らずだ・分不相応だ・おそれ多い" },
+            { id: 209, chapter: "Unit 14", word: "よしなし", reading: "よしなし", meaning: "①理由がない　②方法がない　③つまらない・意味がない　④関係がない・縁がない" },
+            { id: 210, chapter: "Unit 14", word: "はしたなし", reading: "はしたなし", meaning: "①中途半端だ・どっちつかずだ　②みっともない・きまり悪い　③そっけない・愛想がない　④はなはだしい" },
+
+            // --- Stage 22 (No.211〜220) ---
+            { id: 211, chapter: "Unit 15", word: "しどけなし", reading: "しどけなし", meaning: "①だらしない・乱れている・怠慢だ　②無造作だ・くつろいでいる・気楽だ・ゆったりしている" },
+            { id: 212, chapter: "Unit 15", word: "いぎたなし", reading: "いぎたなし", meaning: "①寝坊だ・ぐっすり寝込んでいる" },
+            { id: 213, chapter: "Unit 15", word: "ひとわろし", reading: "ひとわろし", meaning: "①みっともない・体裁が悪い" },
+            { id: 214, chapter: "Unit 15", word: "いぶせし", reading: "いぶせし", meaning: "①うっとうしい・気が晴れない・不快だ　②気がかりだ・気になる" },
+            { id: 215, chapter: "Unit 15", word: "かたはらいたし", reading: "かたはらいたし", meaning: "①苦々しい・腹立たしい・見苦しい・みっともない　②気の毒だ・心苦しい　③きまり悪い・恥ずかしい" },
+            { id: 216, chapter: "Unit 15", word: "こちたし", reading: "こちたし", meaning: "①うるさい・煩わしい　②大げさだ・仰々しい　③非常に多い・はなはだしい・おびただしい" },
+            { id: 217, chapter: "Unit 15", word: "かしこし", reading: "かしこし", meaning: "①おそれ多い・もったいない・尊い　②賢い・優れている・立派だ　③都合がよい・運がよい　④はなはだしく" },
+            { id: 218, chapter: "Unit 15", word: "けし", reading: "けし", meaning: "①異様だ・変だ・よくない　②不誠実だ・とがめるべきだ" },
+            { id: 219, chapter: "Unit 15", word: "わびし", reading: "わびし", meaning: "①つらい・苦しい・やりきれない・困ったことだ　②わびしい・心細い・貧しい" },
+            { id: 220, chapter: "Unit 15", word: "こころぐるし", reading: "こころぐるし", meaning: "①気の毒だ・かわいそうだ・つらい　②気がかりだ・心配だ" },
+
+            // --- Stage 23 (No.221〜230) ---
+            { id: 221, chapter: "Unit 15", word: "まだし", reading: "まだし", meaning: "①まだ早い・まだその時期ではない・未熟だ" },
+            { id: 222, chapter: "Unit 15", word: "さかし", reading: "さかし", meaning: "①賢い・優れている・巧みだ　②しっかりしている・気丈だ　③利口ぶっている・こざかしい" },
+            { id: 223, chapter: "Unit 15", word: "まばゆし", reading: "まばゆし", meaning: "①まぶしい　②美しい・立派だ・すばらしい　③きまりが悪い・恥ずかしい" },
+            { id: 224, chapter: "Unit 15", word: "かたじけなし", reading: "かたじけなし", meaning: "①おそれ多い・申し訳ない　②おそれ多い・もったいない・ありがたい　③恥ずかしい・面目ない" },
+            { id: 225, chapter: "Unit 15", word: "ねたし", reading: "ねたし", meaning: "①くやしい・しゃくだ・にくらしい　②妬ましいほど立派だ・すぐれている" },
+            { id: 226, chapter: "Unit 16", word: "しげし", reading: "しげし", meaning: "①（何かが）多い・たくさんある　②しきりに・絶え間ない・忙しい" },
+            { id: 227, chapter: "Unit 16", word: "すごし", reading: "すごし", meaning: "①気味が悪い・ぞっとするほど恐ろしい　②さびしい・殺風景だ　③すばらしい・うつくしい" },
+            { id: 228, chapter: "Unit 16", word: "いたし", reading: "いたし", meaning: "①とてもよい・すばらしい　②とても悪い・ひどい　③とても・はなはだしく　④それほど・あまり" },
+            { id: 229, chapter: "Unit 16", word: "おぼろけなり", reading: "おぼろけなり", meaning: "①並ひととおりだ・ありきたりだ　②並ひととおりではない・格別だ" },
+            { id: 230, chapter: "Unit 16", word: "なのめなり", reading: "なのめなり", meaning: "①並ひととおりだ・普通だ・平凡だ　②不十分だ・いい加減だ　③並ひととおりでない・格別だ" },
+
+            // --- Stage 24 (No.231〜240) ---
+            { id: 231, chapter: "Unit 16", word: "清らなり・けうらなり", reading: "きよらなり・けうらなり", meaning: "①清らかで美しい　②きちんとしている・整っていて美しい" },
+            { id: 232, chapter: "Unit 16", word: "まほなり", reading: "まほなり", meaning: "①欠点がなくすぐれている・完全である　②まともであるさま" },
+            { id: 233, chapter: "Unit 16", word: "あらはなり", reading: "あらはなり", meaning: "①はっきり見える・まる見えである　②明らかである・露骨である" },
+            { id: 234, chapter: "Unit 16", word: "あながちなり", reading: "あながちなり", meaning: "①強引だ・無理やりだ・いちずだ　②むやみに・あまりに" },
+            { id: 235, chapter: "Unit 16", word: "せちなり", reading: "せちなり", meaning: "①切実である・ひたすらだ　②大切である・さしせまっている" },
+            { id: 236, chapter: "Unit 16", word: "とみなり", reading: "とみなり", meaning: "①急だ" },
+            { id: 237, chapter: "Unit 16", word: "うちつけなり", reading: "うちつけなり", meaning: "①急だ・突然だ・にわかだ　②軽率だ・考えが浅い・場当たりだ" },
+            { id: 238, chapter: "Unit 16", word: "さらなり", reading: "さらなり", meaning: "①言うまでもない・もちろんだ" },
+            { id: 239, chapter: "Unit 16", word: "ねんごろなり・ねむごろなり", reading: "ねんごろなり・ねむごろなり", meaning: "①心をこめて丁寧だ・熱心だ　②親密だ・仲むつまじい" },
+            { id: 240, chapter: "Unit 16", word: "おいらかなり", reading: "おいらかなり", meaning: "①穏やかだ・おっとりしている　②率直である・素直である" },
+
+            // --- Stage 25 (No.241〜250) ---
+            { id: 241, chapter: "Unit 17", word: "あやにくなり", reading: "あやにくなり", meaning: "①意地が悪い・にくらしいほどひどい　②都合が悪い・間が悪い・あいにくだ" },
+            { id: 242, chapter: "Unit 17", word: "おぼえ", reading: "おぼえ", meaning: "①評判・人望・うわさ・評論　②寵愛・信任" },
+            { id: 243, chapter: "Unit 17", word: "ひま", reading: "ひま", meaning: "①間・すき間　②絶え間・合間　③時間的ゆとり・暇・自由な時間" },
+            { id: 244, chapter: "Unit 17", word: "いとま", reading: "いとま", meaning: "①時間的ゆとり・暇・余裕　②休むこと・勤めをやめること・休暇　③別れること" },
+            { id: 245, chapter: "Unit 17", word: "才", reading: "ざえ", meaning: "①教養・学才・学問　②技能・才能・美術" },
+            { id: 246, chapter: "Unit 17", word: "よろこび", reading: "よろこび", meaning: "①喜び・お祝い　②お礼" },
+            { id: 247, chapter: "Unit 17", word: "こころばへ", reading: "こころばへ", meaning: "①気立て・性質　②心遣い・気配り　③趣・風情・趣意" },
+            { id: 248, chapter: "Unit 17", word: "こころづくし", reading: "こころづくし", meaning: "①もの思いをすること　②気をもむこと・心労の多いこと" },
+            { id: 249, chapter: "Unit 17", word: "そこ", reading: "そこ", meaning: "①あなた（二人称）" },
+            { id: 250, chapter: "Unit 17", word: "ここ", reading: "ここ", meaning: "①このわたし（一人称）　②あなた（二人称）" },
+
+            // --- Stage 26 (No.251〜260) ---
+            { id: 251, chapter: "Unit 17", word: "かれ", reading: "かれ", meaning: "①あの人　②あれ・あのもの" },
+            { id: 252, chapter: "Unit 17", word: "それ", reading: "それ", meaning: "①その人　②あなた（二人称）" },
+            { id: 253, chapter: "Unit 17", word: "これ", reading: "これ", meaning: "①この人　②このわたし（一人称）　③あなた（二人称）" },
+            { id: 254, chapter: "Unit 17", word: "あなた", reading: "あなた", meaning: "①あちら・こちら" },
+            { id: 255, chapter: "Unit 17", word: "そなた", reading: "そなた", meaning: "①そちら・その方面　②あなた・お前" },
+            { id: 256, chapter: "Unit 18", word: "こなた", reading: "こなた", meaning: "①こちら・こっち　②このわたし（一人称）" },
+            { id: 257, chapter: "Unit 18", word: "そのかみ", reading: "そのかみ", meaning: "①その当時・その昔・往時" },
+            { id: 258, chapter: "Unit 18", word: "せうと", reading: "せうと", meaning: "①兄・弟" },
+            { id: 259, chapter: "Unit 18", word: "おとうと・おとと", reading: "おとうと・おとと", meaning: "①弟・妹" },
+            { id: 260, chapter: "Unit 18", word: "いも", reading: "いも", meaning: "①いとしいあなた（妻・恋人）" },
+
+            // --- Stage 27 (No.261〜270) ---
+            { id: 261, chapter: "Unit 18", word: "つま", reading: "つま", meaning: "①夫・妻" },
+            { id: 262, chapter: "Unit 18", word: "はらから", reading: "はらから", meaning: "①兄弟・姉妹" },
+            { id: 263, chapter: "Unit 18", word: "かたへ", reading: "かたへ", meaning: "①片方・半分・一部分　②側・傍ら・そば・身近　③仲間・同僚・兄弟" },
+            { id: 264, chapter: "Unit 18", word: "ほど", reading: "ほど", meaning: "①間・うち・時・ころ　②距離・広さ・あたり　③身分地位・年齢　④様子・ありさま" },
+            { id: 265, chapter: "Unit 18", word: "かぎり", reading: "かぎり", meaning: "①限度・限界・期限　②時期・機会・あいだ　③最後・臨終　④全部・すべて" },
+            { id: 266, chapter: "Unit 18", word: "きは", reading: "きは", meaning: "①端・限り・終わり・限界　②程度・身分" },
+            { id: 267, chapter: "Unit 18", word: "ついで", reading: "ついで", meaning: "①序列・順序　②機会・折・場合" },
+            { id: 268, chapter: "Unit 18", word: "沙汰", reading: "さた", meaning: "①評議・裁き・処置　②命令・指図　③評判・うわさ" },
+            { id: 269, chapter: "Unit 18", word: "とが", reading: "とが", meaning: "①欠点・短所　②過失・罪" },
+            { id: 270, chapter: "Unit 18", word: "け", reading: "け", meaning: "①ゆえ・ため・せい" },
+
+            // --- Stage 28 (No.271〜280) ---
+            { id: 271, chapter: "Unit 19", word: "よし", reading: "よし", meaning: "①趣・風情・いきさつ　②由緒・由来・理由　③手段・方法・手立て　④こと・旨" },
+            { id: 272, chapter: "Unit 19", word: "やう", reading: "やう", meaning: "①様子・ありさま・姿　②理由・わけ・事情　③方法・手段・やり方　④〜ことには" },
+            { id: 273, chapter: "Unit 19", word: "ちぎり", reading: "ちぎり", meaning: "①約束・契約　②前世からの約束・因縁・宿縁" },
+            { id: 274, chapter: "Unit 19", word: "ほだし", reading: "ほだし", meaning: "①束縛するもの・障害となるもの" },
+            { id: 275, chapter: "Unit 19", word: "あやめ", reading: "あやめ", meaning: "①（物の）模様・形・区別　②（ものごとの）道理・筋道・分別" },
+            { id: 276, chapter: "Unit 19", word: "うつつ", reading: "うつつ", meaning: "①現実　②正気" },
+            { id: 277, chapter: "Unit 19", word: "あるじ", reading: "あるじ", meaning: "①主人・主君　②饗応・もてなし・接待" },
+            { id: 278, chapter: "Unit 19", word: "ふるさと", reading: "ふるさと", meaning: "①なじみの土地・生まれ故郷　②わが家・自宅　③旧都" },
+            { id: 279, chapter: "Unit 19", word: "さて", reading: "さて", meaning: "①そういう状態で・そのまま・そうして　②それ以外・そのほか" },
+            { id: 280, chapter: "Unit 19", word: "さながら", reading: "さながら", meaning: "①そのまま・もとのまま　②すべて・ことごとく・全部" },
+
+            // --- Stage 29 (No.281〜290) ---
+            { id: 281, chapter: "Unit 19", word: "いま", reading: "いま", meaning: "①まもなく・すぐに　②さらに・もう" },
+            { id: 282, chapter: "Unit 19", word: "せめて", reading: "せめて", meaning: "①無理に・強いて　②痛切に・切実に・ひどく" },
+            { id: 283, chapter: "Unit 19", word: "むべ・うべ", reading: "むべ・うべ", meaning: "①なるほど・いかにも" },
+            { id: 284, chapter: "Unit 19", word: "かつ", reading: "かつ", meaning: "①一方では　②すぐに・たちまち" },
+            { id: 285, chapter: "Unit 19", word: "ひねもす", reading: "ひねもす", meaning: "①一日中・朝から晩まで" },
+            { id: 286, chapter: "Unit 20", word: "かまへて", reading: "かまへて", meaning: "①決して・絶対に（〜ない・〜するな）　②きっと・必ず・なんとかして" },
+            { id: 287, chapter: "Unit 20", word: "あへて", reading: "あへて", meaning: "①まったく・少しも・決して（〜ない）" },
+            { id: 288, chapter: "Unit 20", word: "かけて", reading: "かけて", meaning: "①まったく・少しも・決して（〜ない）" },
+            { id: 289, chapter: "Unit 20", word: "さだめて", reading: "さだめて", meaning: "①きっと・必ず（〜だろう）" },
+            { id: 290, chapter: "Unit 20", word: "のたまふ", reading: "のたまふ", meaning: "①おっしゃる" },
+
+            // --- Stage 30 (No.291〜300) ---
+            { id: 291, chapter: "Unit 20", word: "仰す", reading: "おほす", meaning: "①おっしゃる　②命令する・御命じになる・命令なさる" },
+            { id: 292, chapter: "Unit 20", word: "聞こゆ", reading: "きこゆ", meaning: "①申し上げる　②〜申し上げる" },
+            { id: 293, chapter: "Unit 20", word: "申す", reading: "まうす", meaning: "①申し上げる　②〜申し上げる・〜してさしあげる" },
+            { id: 294, chapter: "Unit 20", word: "奏す", reading: "そうす", meaning: "①（帝に）申し上げる　②演奏する・奏でる" },
+            { id: 295, chapter: "Unit 20", word: "啓す", reading: "けいす", meaning: "①（中宮・東宮に）申し上げる・言上する" },
+            { id: 296, chapter: "Unit 20", word: "承る", reading: "うけたまはる", meaning: "①お受けする・お聞きする　②拝見する" },
+            { id: 297, chapter: "Unit 20", word: "給ふ", reading: "たまふ", meaning: "①お与えになる・下さる　②〜なさる　③〜ております" },
+            { id: 298, chapter: "Unit 20", word: "たまはす", reading: "たまはす", meaning: "①お与えになる・下さる" },
+            { id: 299, chapter: "Unit 20", word: "たまはる", reading: "たまはる", meaning: "①いただく・頂戴する　②お与えになる・下さる" },
+            { id: 300, chapter: "Unit 20", word: "召す", reading: "めす", meaning: "①お呼びになる　②お取り寄せになる　③お召しになる　④お乗りになる　⑤召し上がる" },
+
+            // --- Stage 31 (No.301〜310) ---
+            { id: 301, chapter: "Unit 21", word: "思す・思し召す", reading: "おぼす・おぼしめす", meaning: "①お思いになる（「思ふ」の尊敬語）" },
+            { id: 302, chapter: "Unit 21", word: "おほとのごもる", reading: "おほとのごもる", meaning: "①おやすみになる（「寝」「寝ぬ」の尊敬語）" },
+            { id: 303, chapter: "Unit 21", word: "さぶらふ・さうらふ", reading: "さぶらふ・さうらふ", meaning: "①お仕え申し上げる　②あります・います・おります　③〜です・〜でございます" },
+            { id: 304, chapter: "Unit 21", word: "はべり", reading: "はべり", meaning: "①お仕え申し上げる・伺候する　②あります・います・おります　③〜です・〜ございます" },
+            { id: 305, chapter: "Unit 21", word: "奉る", reading: "たてまつる", meaning: "①差し上げる・献上する　②〜申し上げる　③お召しになる　④召し上がる　⑤お乗りになる" },
+            { id: 306, chapter: "Unit 21", word: "参らす", reading: "まゐらす", meaning: "①差し上げる・献上する　②〜申し上げる・〜を差し上げる" },
+            { id: 307, chapter: "Unit 21", word: "御覧ず", reading: "ごらんず", meaning: "①ご覧になる（「見る」の尊敬語）" },
+            { id: 308, chapter: "Unit 21", word: "まかる", reading: "まかる", meaning: "①退出する・赴く・下る　②出かけます・参ります" },
+            { id: 309, chapter: "Unit 21", word: "つかはす", reading: "つかはす", meaning: "①おやりになる・派遣なさる　②行かせる・やる" },
+            { id: 310, chapter: "Unit 21", word: "つかまつる", reading: "つかまつる", meaning: "①お仕え申し上げる　②し申し上げる・して差し上げる" },
+
+            // --- Stage 32 (No.311〜315) ---
+            { id: 311, chapter: "Unit 21", word: "聞こし召す", reading: "きこしめす", meaning: "①お聞きになる　②召し上がる・お飲みになる" },
+            { id: 312, chapter: "Unit 21", word: "しろしめす", reading: "しろしめす", meaning: "①知っていらっしゃる（「知る」の尊敬語）　②お治めになる" },
+            { id: 313, chapter: "Unit 21", word: "おはす", reading: "おはす", meaning: "①いらっしゃる・おありになる　②〜いらっしゃる" },
+            { id: 314, chapter: "Unit 21", word: "いますかり", reading: "いますかり", meaning: "①いらっしゃる・お出でになる　②〜いらっしゃる" },
+            { id: 315, chapter: "Unit 21", word: "まうづ", reading: "まうづ", meaning: "①参上する（「行く」「来」の謙譲語）　②差し上げる　③召し上がる" }
+        ];
+
+        /**
+         * ============================================================================
+         * 2. 定数・グローバル状態管理
+         * ============================================================================
+         */
+        const STORAGE_KEY = 'kobun_315_progress_v1';
+        const CHECKED_STORAGE_KEY = 'kobun_315_checked_v1';
+        const HISTORY_STORAGE_KEY = 'kobun_315_daily_history_v1';
+        const SCORE_STORAGE_KEY = 'kobun_315_kojo_score_v1';
+        const STAGE_SIZE = 15;
+        const TOTAL_STAGES = Math.ceil(KOBUN_WORDS.length / STAGE_SIZE); // 21ステージ
+        const TIME_LIMIT_SEC = 12;
+
+        let userProgress = {};
+        let checkedWords = {};
+        let dailyHistory = {};
+        let totalCorrectScoreCount = 0;
+        window.userProgressRef = userProgress;
+        window.checkedWordsRef = checkedWords;
+
+        let quizState = {
+            mode: 'stage',
+            stageNum: 1,
+            questionLimit: 10,
+            title: '',
+            questions: [],
+            currentIndex: 0,
+            correctCount: 0,
+            promotedCount: 0,
+            demotedCount: 0,
+            history: [],
+            answered: false,
+            timerId: null,
+            timeLeft: TIME_LIMIT_SEC,
+            currentChoices: [],
+            snapshotProgress: null,
+            snapshotHistory: null,
+            snapshotScoreCount: 0,
+            addedIncorrectIds: []
+        };
+
+        let currentDictFilter = 'all';
+        let pendingNavTab = null;
+
+        function isQuizInProgress() {
+            const quizView = document.getElementById('view-quiz');
+            return Boolean(quizView && !quizView.classList.contains('hidden'));
+        }
+
+        /**
+         * ============================================================================
+         * 3. 初期化・データ永続化処理
+         * ============================================================================
+         */
+        const THEME_STORAGE_KEY = 'kobun_315_theme_v1';
+
+        function applyDarkMode(isDark) {
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById('icon-theme');
+            if (isDark) {
+                htmlEl.classList.add('dark');
+                if (iconEl) iconEl.setAttribute('data-lucide', 'sun');
+            } else {
+                htmlEl.classList.remove('dark');
+                if (iconEl) iconEl.setAttribute('data-lucide', 'moon');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function initDarkMode() {
+            let isDark = false;
+            try {
+                const saved = localStorage.getItem(THEME_STORAGE_KEY);
+                if (saved === 'dark') isDark = true;
+            } catch (e) {}
+            applyDarkMode(isDark);
+        }
+
+        function toggleDarkMode() {
+            const isDark = !document.documentElement.classList.contains('dark');
+            applyDarkMode(isDark);
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+            } catch (e) {}
+        }
+
+        function initApp() {
+            initDarkMode();
+            KOBUN_WORDS.forEach(w => {
+                userProgress[w.id] = { streak: 0, mastered: false };
+            });
+
+            loadProgress();
+            loadCheckedWords();
+            loadDailyHistory();
+            loadTotalScoreCount();
+            checkUrlBackupRestore();
+            renderDashboard();
+            renderStageGrid();
+            renderDictionary();
+            lucide.createIcons();
+        }
+
+        window.onCloudLoaded = function() {
+            saveProgressLocalOnly();
+            saveCheckedLocalOnly();
+            renderDashboard();
+            renderStageGrid();
+            renderDictionary();
+        };
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    Object.keys(parsed).forEach(id => {
+                        if (userProgress[id]) {
+                            userProgress[id] = {
+                                streak: Number(parsed[id].streak) || 0,
+                                mastered: Boolean(parsed[id].mastered)
+                            };
+                        }
+                    });
+                }
+            } catch (e) {
+                console.warn('LocalStorage unavailable:', e);
+            }
+        }
+
+        function saveProgressLocalOnly() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress));
+            } catch (e) {}
+        }
+
+        function saveProgress() {
+            saveProgressLocalOnly();
+            if (window.cloudSync) {
+                window.cloudSync.save(userProgress, checkedWords);
+            }
+        }
+
+        function loadCheckedWords() {
+            try {
+                const raw = localStorage.getItem(CHECKED_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    Object.keys(parsed).forEach(id => {
+                        if (parsed[id]) checkedWords[id] = true;
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function saveCheckedLocalOnly() {
+            try {
+                localStorage.setItem(CHECKED_STORAGE_KEY, JSON.stringify(checkedWords));
+            } catch (e) {}
+        }
+
+        function saveCheckedWords() {
+            saveCheckedLocalOnly();
+            if (window.cloudSync) {
+                window.cloudSync.save(userProgress, checkedWords);
+            }
+        }
+
+        function getTodayDateKey() {
+            const d = new Date();
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function loadDailyHistory() {
+            try {
+                const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    Object.keys(parsed).forEach(dateStr => {
+                        const val = Number(parsed[dateStr]);
+                        if (val > 0) dailyHistory[dateStr] = val;
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function saveDailyHistory() {
+            try {
+                localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(dailyHistory));
+            } catch (e) {}
+        }
+
+        function loadTotalScoreCount() {
+            try {
+                const raw = localStorage.getItem(SCORE_STORAGE_KEY);
+                if (raw !== null) {
+                    totalCorrectScoreCount = Math.max(0, Number(raw) || 0);
+                } else {
+                    totalCorrectScoreCount = Object.values(dailyHistory).reduce((acc, v) => acc + (Number(v) || 0), 0);
+                }
+            } catch (e) {}
+        }
+
+        function saveTotalScoreCount() {
+            try {
+                localStorage.setItem(SCORE_STORAGE_KEY, String(totalCorrectScoreCount));
+            } catch (e) {}
+        }
+
+        function recordSolvedQuestion() {
+            const today = getTodayDateKey();
+            dailyHistory[today] = (dailyHistory[today] || 0) + 1;
+            saveDailyHistory();
+            totalCorrectScoreCount += 1;
+            saveTotalScoreCount();
+        }
+
+        function renderDailyHistoryChart() {
+            const chartEl = document.getElementById('study-history-chart');
+            if (!chartEl) return;
+
+            const isMobile = window.innerWidth < 640;
+            const daySpan = isMobile ? 4 : 13;
+            const days = [];
+            const now = new Date();
+            for (let i = daySpan; i >= 0; i--) {
+                const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+                const yyyy = d.getFullYear();
+                const mm = String(d.getMonth() + 1).padStart(2, '0');
+                const dd = String(d.getDate()).padStart(2, '0');
+                const key = `${yyyy}-${mm}-${dd}`;
+                days.push({
+                    key,
+                    label: `${d.getMonth() + 1}/${d.getDate()}`,
+                    count: dailyHistory[key] || 0,
+                    isToday: i === 0
+                });
+            }
+
+            const maxCount = Math.max(10, ...days.map(d => d.count));
+            chartEl.innerHTML = '';
+
+                    days.forEach(day => {
+                const heightPct = day.count > 0 ? Math.max(8, Math.round((day.count / maxCount) * 100)) : 3;
+                const col = document.createElement('div');
+                col.className = 'flex-1 h-full flex flex-col items-center justify-end gap-1 min-w-0';
+                col.title = `${day.label}: ${day.count}正解`;
+                col.innerHTML = `
+                    <span class="text-[9px] sm:text-[10px] font-bold leading-none ${day.count > 0 ? (day.isToday ? 'text-indigo-700' : 'text-slate-600') : 'text-transparent'}">${day.count}</span>
+                    <div class="w-full max-w-[22px] rounded-t-md transition-all duration-300 ${
+                        day.count > 0
+                            ? (day.isToday ? 'bg-indigo-600' : 'bg-indigo-400/80')
+                            : 'bg-stone-200/80'
+                    }" style="height: ${heightPct}%;"></div>
+                    <span class="text-[9px] sm:text-[10px] font-medium leading-none tracking-tighter sm:tracking-normal whitespace-nowrap ${day.isToday ? 'text-indigo-700 font-black' : 'text-slate-400'}">${day.label}</span>
+                `;
+                chartEl.appendChild(col);
+            });
+        }
+
+        function isWordChecked(wordId) {
+            return Boolean(checkedWords[wordId]);
+        }
+
+        function getCheckedCount() {
+            return KOBUN_WORDS.filter(w => Boolean(checkedWords[w.id])).length;
+        }
+
+        function toggleWordCheck(wordId, event) {
+            if (event) event.stopPropagation();
+            if (checkedWords[wordId]) {
+                delete checkedWords[wordId];
+            } else {
+                checkedWords[wordId] = true;
+            }
+            saveCheckedWords();
+            renderDashboard();
+            renderDictionary();
+            updateQuizCheckButton();
+            updateResultCheckButtons();
+            updateSaveAllIncorrectButton();
+        }
+
+        function updateResultCheckButtons() {
+            document.querySelectorAll('.result-check-btn').forEach(btn => {
+                const wordId = Number(btn.getAttribute('data-word-id'));
+                const checked = isWordChecked(wordId);
+                btn.innerHTML = `<i data-lucide="star" class="w-4 h-4 ${checked ? 'fill-amber-400 text-amber-500' : 'text-slate-300 hover:text-amber-400'}"></i>`;
+            });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleCurrentQuizWordCheck() {
+            const wordObj = quizState.questions[quizState.currentIndex];
+            if (!wordObj) return;
+            toggleWordCheck(wordObj.id);
+        }
+
+        function updateQuizCheckButton() {
+            const btn = document.getElementById('btn-quiz-check');
+            if (!btn) return;
+            const wordObj = quizState.questions[quizState.currentIndex];
+            if (!wordObj) return;
+            const checked = isWordChecked(wordObj.id);
+            if (checked) {
+                btn.className = 'absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 p-1.5 sm:p-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-500 transition focus:outline-none shadow-2xs';
+                btn.innerHTML = '<i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-amber-400 text-amber-500"></i>';
+            } else {
+                btn.className = 'absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 p-1.5 sm:p-2 rounded-xl border border-stone-200 bg-stone-50/80 hover:bg-amber-50 text-slate-400 hover:text-amber-500 transition focus:outline-none';
+                btn.innerHTML = '<i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        function clearAllChecked() {
+            Object.keys(checkedWords).forEach(k => delete checkedWords[k]);
+            saveCheckedWords();
+            renderDashboard();
+            renderDictionary();
+            showToast('すべてのチェックを解除しました');
+        }
+
+        function openBackupModal() {
+            const modal = document.getElementById('backup-modal');
+            const box = document.getElementById('backup-code-box');
+            box.value = '';
+            modal.classList.remove('hidden');
+            renderBackupQrCode();
+            lucide.createIcons();
+        }
+
+        function closeBackupModal() {
+            document.getElementById('backup-modal').classList.add('hidden');
+        }
+
+        function toUrlSafeBase64(str) {
+            const b64 = btoa(unescape(encodeURIComponent(str)));
+            return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function fromUrlSafeBase64(b64url) {
+            let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4 !== 0) b64 += '=';
+            return decodeURIComponent(escape(atob(b64)));
+        }
+
+        function generateBackupCodeString() {
+            // 1. No.1〜315の習得状態を5語ずつ1バイト（base-243）に高密度圧縮（315語 → 63バイト）
+            const byteLen = Math.ceil(KOBUN_WORDS.length / 5);
+            const packedBytes = new Uint8Array(byteLen);
+            for (let b = 0; b < byteLen; b++) {
+                let val = 0;
+                for (let k = 0; k < 5; k++) {
+                    const idx = b * 5 + k;
+                    let trit = 0;
+                    if (idx < KOBUN_WORDS.length) {
+                        const prog = userProgress[KOBUN_WORDS[idx].id];
+                        if (prog && prog.mastered) trit = 2;
+                        else if (prog && prog.streak === 1) trit = 1;
+                    }
+                    val = val * 3 + trit;
+                }
+                packedBytes[b] = val;
+            }
+            let binStr = '';
+            for (let i = 0; i < packedBytes.length; i++) {
+                binStr += String.fromCharCode(packedBytes[i]);
+            }
+            const packedStatusB64 = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+            // 2. ★Saveした単語：星がついている単語番号だけ記録
+            const savedIds = [];
+            for (let i = 0; i < KOBUN_WORDS.length; i++) {
+                const id = KOBUN_WORDS[i].id;
+                if (checkedWords[id]) savedIds.push(id);
+            }
+
+            // 3. 向上得点・日別グラフの記録
+            const compactPayload = {
+                v: 2,
+                p: packedStatusB64,
+                c: savedIds,
+                s: totalCorrectScoreCount,
+                h: dailyHistory
+            };
+
+            try {
+                return toUrlSafeBase64(JSON.stringify(compactPayload));
+            } catch (e) {
+                return JSON.stringify(compactPayload);
+            }
+        }
+
+        function buildBackupShareUrl() {
+            const code = generateBackupCodeString();
+            const baseUrl = window.location.href.split('#')[0].split('?')[0];
+            if (baseUrl.startsWith('http://') || baseUrl.startsWith('https://')) {
+                return `${baseUrl}#b=${code}`;
+            }
+            return code;
+        }
+
+        function renderBackupQrCode() {
+            const container = document.getElementById('backup-qr-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const qrText = buildBackupShareUrl();
+            if (typeof QRCode !== 'undefined') {
+                new QRCode(container, {
+                    text: qrText,
+                    width: 220,
+                    height: 220,
+                    colorDark: '#0F172A',
+                    colorLight: '#FFFFFF',
+                    correctLevel: QRCode.CorrectLevel.L
+                });
+            } else {
+                container.textContent = 'QRコード生成ライブラリの読み込みに失敗しました';
+            }
+        }
+
+        function applyBackupRawString(rawInput) {
+            let trimmed = (rawInput || '').trim();
+            if (!trimmed) return false;
+
+            // URL形式（https://...#b=XXXX または ?b=XXXX）の場合はコード部分を抽出
+            const hashMatch = trimmed.match(/[#?&]b=([A-Za-z0-9\-_+/=]+)/);
+            if (hashMatch && hashMatch[1]) {
+                trimmed = hashMatch[1];
+            }
+
+            let decodedStr = trimmed;
+            if (!trimmed.startsWith('{')) {
+                decodedStr = fromUrlSafeBase64(trimmed);
+            }
+
+            const parsed = JSON.parse(decodedStr);
+            if (!parsed || typeof parsed !== 'object') return false;
+
+            // 習得状態の復元（v2: base-243圧縮 / v1: 315文字文字列 / 旧形式オブジェクト両対応）
+            if (parsed.v === 2 && typeof parsed.p === 'string') {
+                let b64 = parsed.p.replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4 !== 0) b64 += '=';
+                const binStr = atob(b64);
+                for (let b = 0; b < binStr.length; b++) {
+                    let val = binStr.charCodeAt(b);
+                    const trits = [0, 0, 0, 0, 0];
+                    for (let k = 4; k >= 0; k--) {
+                        trits[k] = val % 3;
+                        val = Math.floor(val / 3);
+                    }
+                    for (let k = 0; k < 5; k++) {
+                        const idx = b * 5 + k;
+                        if (idx < KOBUN_WORDS.length) {
+                            const wId = KOBUN_WORDS[idx].id;
+                            if (trits[k] === 2) {
+                                userProgress[wId] = { streak: 2, mastered: true };
+                            } else if (trits[k] === 1) {
+                                userProgress[wId] = { streak: 1, mastered: false };
+                            } else {
+                                userProgress[wId] = { streak: 0, mastered: false };
+                            }
+                        }
+                    }
+                }
+            } else if (typeof parsed.p === 'string') {
+                KOBUN_WORDS.forEach((w, idx) => {
+                    const ch = parsed.p[idx] || '0';
+                    if (ch === '2') {
+                        userProgress[w.id] = { streak: 2, mastered: true };
+                    } else if (ch === '1') {
+                        userProgress[w.id] = { streak: 1, mastered: false };
+                    } else {
+                        userProgress[w.id] = { streak: 0, mastered: false };
+                    }
+                });
+            } else if (parsed.p && typeof parsed.p === 'object') {
+                KOBUN_WORDS.forEach(w => {
+                    if (parsed.p[w.id]) {
+                        userProgress[w.id] = {
+                            streak: Number(parsed.p[w.id].streak) || 0,
+                            mastered: Boolean(parsed.p[w.id].mastered)
+                        };
+                    }
+                });
+            }
+
+            // ★Save状態の復元（新形式：番号配列 / 旧形式：オブジェクト両対応）
+            Object.keys(checkedWords).forEach(k => delete checkedWords[k]);
+            if (Array.isArray(parsed.c)) {
+                parsed.c.forEach(id => {
+                    const numId = Number(id);
+                    if (numId >= 1 && numId <= KOBUN_WORDS.length) {
+                        checkedWords[numId] = true;
+                    }
+                });
+            } else if (parsed.c && typeof parsed.c === 'object') {
+                Object.keys(parsed.c).forEach(id => {
+                    if (parsed.c[id]) checkedWords[id] = true;
+                });
+            }
+
+            // 日別グラフの復元
+            if (parsed.h && typeof parsed.h === 'object') {
+                Object.keys(dailyHistory).forEach(k => delete dailyHistory[k]);
+                Object.keys(parsed.h).forEach(d => {
+                    const val = Number(parsed.h[d]);
+                    if (val > 0) dailyHistory[d] = val;
+                });
+                saveDailyHistory();
+            }
+
+            // 向上得点用正解数の復元
+            if (typeof parsed.s === 'number') {
+                totalCorrectScoreCount = Math.max(0, parsed.s);
+                saveTotalScoreCount();
+            }
+
+            saveProgress();
+            saveCheckedWords();
+            return true;
+        }
+
+        function checkUrlBackupRestore() {
+            try {
+                const hash = window.location.hash || '';
+                const search = window.location.search || '';
+                const target = hash.includes('b=') ? hash : (search.includes('b=') ? search : '');
+                if (!target) return;
+
+                if (applyBackupRawString(target)) {
+                    // URLからバックアップパラメータを消去してスッキリさせる
+                    if (window.history && window.history.replaceState) {
+                        const cleanUrl = window.location.href.split('#')[0].split('?')[0];
+                        window.history.replaceState(null, '', cleanUrl);
+                    }
+                    renderDashboard();
+                    renderStageGrid();
+                    renderDictionary();
+                    setTimeout(() => {
+                        showToast('QRコードから学習データを自動復元しました！');
+                    }, 300);
+                }
+            } catch (e) {
+                console.warn('URL backup restore failed:', e);
+            }
+        }
+
+        function decodeQrFromImage(img, maxDim) {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+                const scale = maxDim / Math.max(w, h);
+                w = Math.round(w * scale);
+                h = Math.round(h * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const imageData = ctx.getImageData(0, 0, w, h);
+            return jsQR(imageData.data, imageData.width, imageData.height, {
+                inversionAttempts: 'attemptBoth'
+            });
+        }
+
+        function handleQrImageUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+
+            if (typeof jsQR === 'undefined') {
+                showToast('QR読み取り機能の読み込みに失敗しました');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    try {
+                        let qrResult = decodeQrFromImage(img, 1200);
+                        if ((!qrResult || !qrResult.data) && Math.max(img.width, img.height) > 1200) {
+                            qrResult = decodeQrFromImage(img, 2400);
+                        }
+
+                        if (!qrResult || !qrResult.data) {
+                            showToast('画像からQRコードが見つかりませんでした');
+                            return;
+                        }
+
+                        if (applyBackupRawString(qrResult.data)) {
+                            renderDashboard();
+                            renderStageGrid();
+                            renderDictionary();
+                            closeBackupModal();
+                            showToast('QRコード画像から学習データを復元しました！');
+                        } else {
+                            showToast('QRコードのデータ形式が正しくありません');
+                        }
+                    } catch (err) {
+                        showToast('QRコードの読み取りに失敗しました');
+                    }
+                };
+                img.onerror = function() {
+                    showToast('画像の読み込みに失敗しました');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function copyBackupCode() {
+            const code = generateBackupCodeString();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = code;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('保存コードをクリップボードにコピーしました');
+        }
+
+        function restoreFromBackupCode() {
+            const box = document.getElementById('backup-code-box');
+            const raw = box.value.trim();
+            if (!raw) {
+                showToast('保存コードを貼り付けてください');
+                return;
+            }
+            try {
+                if (applyBackupRawString(raw)) {
+                    renderDashboard();
+                    renderStageGrid();
+                    renderDictionary();
+                    closeBackupModal();
+                    showToast('学習データを復元しました！');
+                } else {
+                    showToast('コードの形式が正しくありません');
+                }
+            } catch (e) {
+                showToast('コードの形式が正しくありません');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        /**
+         * ============================================================================
+         * 4. 画面切り替え＆ダッシュボード描画
+         * ============================================================================
+         */
+        let currentMainTab = 'stages';
+
+        function toggleMobileTab() {
+            switchTab(currentMainTab === 'dict' ? 'stages' : 'dict');
+        }
+
+        function switchTab(tabName) {
+            if (isQuizInProgress()) {
+                pendingNavTab = tabName;
+                quitQuiz();
+                return;
+            }
+            stopTimer();
+            currentMainTab = tabName === 'dict' ? 'dict' : 'stages';
+            ['stages', 'quiz', 'result', 'dict'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+
+            const navStages = document.getElementById('nav-stages');
+            const navDict = document.getElementById('nav-dict');
+            const mobileToggle = document.getElementById('nav-mobile-toggle');
+
+            if (tabName === 'dict') {
+                document.getElementById('view-dict').classList.remove('hidden');
+                navDict.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-indigo-950 shadow-sm whitespace-nowrap';
+                navStages.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900 whitespace-nowrap';
+                if (mobileToggle) mobileToggle.textContent = 'W';
+                renderDictionary();
+            } else {
+                document.getElementById('view-stages').classList.remove('hidden');
+                navStages.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-indigo-950 shadow-sm whitespace-nowrap';
+                navDict.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900 whitespace-nowrap';
+                if (mobileToggle) mobileToggle.textContent = 'S';
+                renderDashboard();
+                renderStageGrid();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderDashboard() {
+            const total = KOBUN_WORDS.length;
+            let mastered = 0;
+            let learning = 0;
+
+            KOBUN_WORDS.forEach(w => {
+                const p = userProgress[w.id];
+                if (p.mastered) mastered++;
+                else if (p.streak === 1) learning++;
+            });
+
+            const unlearned = total - mastered - learning;
+            const percent = ((mastered / total) * 100).toFixed(1);
+
+            document.getElementById('stat-mastered').textContent = mastered;
+            document.getElementById('stat-learning').textContent = learning;
+            document.getElementById('stat-unlearned').textContent = unlearned;
+            document.getElementById('stat-percent').textContent = percent;
+            document.getElementById('stat-mastered-sub').textContent = mastered;
+
+            document.getElementById('bar-mastered').style.width = `${(mastered / total) * 100}%`;
+            document.getElementById('bar-learning').style.width = `${(learning / total) * 100}%`;
+
+            const unlearnedPoolCount = total - mastered;
+            const unlearnedBtns = document.querySelectorAll('.unlearned-count-btn');
+            if (unlearnedPoolCount === 0) {
+                unlearnedBtns.forEach(b => {
+                    b.disabled = true;
+                    b.classList.add('opacity-40', 'cursor-not-allowed');
+                });
+            } else {
+                unlearnedBtns.forEach(b => {
+                    b.disabled = false;
+                    b.classList.remove('opacity-40', 'cursor-not-allowed');
+                });
+            }
+
+            const masteredBtns = document.querySelectorAll('.mastered-count-btn');
+            if (mastered === 0) {
+                masteredBtns.forEach(b => {
+                    b.disabled = true;
+                    b.classList.add('opacity-40', 'cursor-not-allowed');
+                });
+            } else {
+                masteredBtns.forEach(b => {
+                    b.disabled = false;
+                    b.classList.remove('opacity-40', 'cursor-not-allowed');
+                });
+            }
+
+            const checkedCount = getCheckedCount();
+            const badgeChecked = document.getElementById('badge-checked-count');
+            const filterCheckedCount = document.getElementById('filter-checked-count');
+            const checkedBtns = document.querySelectorAll('.checked-count-btn');
+            if (badgeChecked) badgeChecked.textContent = `${checkedCount}`;
+            if (filterCheckedCount) filterCheckedCount.textContent = checkedCount;
+            if (checkedCount === 0) {
+                checkedBtns.forEach(b => {
+                    b.disabled = true;
+                    b.classList.add('opacity-40', 'cursor-not-allowed');
+                });
+            } else {
+                checkedBtns.forEach(b => {
+                    b.disabled = false;
+                    b.classList.remove('opacity-40', 'cursor-not-allowed');
+                });
+            }
+
+            renderDailyHistoryChart();
+
+            const kojoScore = totalCorrectScoreCount * 0.5;
+            const kojoInt = Math.floor(kojoScore);
+            const kojoEl = document.getElementById('stat-kojo-score');
+            const kojoBox = document.getElementById('kojo-score-box');
+            const kojoLabel = document.getElementById('kojo-score-label');
+            const kojoIcon = document.getElementById('kojo-score-icon');
+            const kojoValueWrap = document.getElementById('kojo-score-value-wrap');
+
+            if (kojoEl) {
+                kojoEl.textContent = kojoScore.toFixed(1);
+            }
+            if (kojoBox && kojoLabel && kojoValueWrap) {
+                if (kojoInt >= 10000) {
+                    // 5桁以上：黒に白文字
+                    kojoBox.className = 'kojo-tier-5 w-24 sm:w-32 shrink-0 rounded-xl bg-slate-950 border border-slate-800 p-2 sm:p-2.5 flex flex-col items-center justify-center text-center transition-colors';
+                    kojoLabel.className = 'text-[10px] sm:text-xs font-bold !text-slate-200 flex items-center gap-1';
+                    if (kojoIcon) kojoIcon.className = 'w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400';
+                    kojoValueWrap.className = 'mt-1 font-black !text-white leading-none';
+                } else if (kojoInt >= 1000) {
+                    // 4桁：薄赤
+                    kojoBox.className = 'w-24 sm:w-32 shrink-0 rounded-xl bg-rose-50 border border-rose-200 p-2 sm:p-2.5 flex flex-col items-center justify-center text-center transition-colors';
+                    kojoLabel.className = 'text-[10px] sm:text-xs font-bold text-rose-800 flex items-center gap-1';
+                    if (kojoIcon) kojoIcon.className = 'w-3 h-3 sm:w-3.5 sm:h-3.5 text-rose-600';
+                    kojoValueWrap.className = 'mt-1 font-black text-rose-950 leading-none';
+                } else if (kojoInt >= 100) {
+                    // 3桁：薄緑
+                    kojoBox.className = 'w-24 sm:w-32 shrink-0 rounded-xl bg-emerald-50 border border-emerald-200 p-2 sm:p-2.5 flex flex-col items-center justify-center text-center transition-colors';
+                    kojoLabel.className = 'text-[10px] sm:text-xs font-bold text-emerald-800 flex items-center gap-1';
+                    if (kojoIcon) kojoIcon.className = 'w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600';
+                    kojoValueWrap.className = 'mt-1 font-black text-emerald-950 leading-none';
+                } else {
+                    // 1桁〜2桁：薄青
+                    kojoBox.className = 'w-24 sm:w-32 shrink-0 rounded-xl bg-indigo-50/70 border border-indigo-100 p-2 sm:p-2.5 flex flex-col items-center justify-center text-center transition-colors';
+                    kojoLabel.className = 'text-[10px] sm:text-xs font-bold text-indigo-800 flex items-center gap-1';
+                    if (kojoIcon) kojoIcon.className = 'w-3 h-3 sm:w-3.5 sm:h-3.5 text-indigo-600';
+                    kojoValueWrap.className = 'mt-1 font-black text-indigo-950 leading-none';
+                }
+            }
+        }
+
+        function renderStageGrid() {
+            const grid = document.getElementById('stage-grid');
+            grid.innerHTML = '';
+
+            for (let s = 1; s <= TOTAL_STAGES; s++) {
+                const startIdx = (s - 1) * STAGE_SIZE;
+                const stageWords = KOBUN_WORDS.slice(startIdx, startIdx + STAGE_SIZE);
+                const stageTotal = stageWords.length;
+                const firstNo = stageWords[0].id;
+                const lastNo = stageWords[stageWords.length - 1].id;
+                const masteredCount = stageWords.filter(w => userProgress[w.id].mastered).length;
+                const learningCount = stageWords.filter(w => !userProgress[w.id].mastered && userProgress[w.id].streak === 1).length;
+                const isComplete = masteredCount === stageTotal;
+
+                const card = document.createElement('button');
+                card.onclick = () => startStageQuiz(s);
+                card.className = `group relative p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border text-left transition shadow-2xs hover:shadow-md flex flex-col justify-between ${
+                    isComplete
+                        ? 'bg-emerald-50/70 border-emerald-300 hover:border-emerald-500'
+                        : 'bg-white border-stone-200 hover:border-indigo-400'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between w-full mb-1.5 sm:mb-2">
+                        <div>
+                            <span class="text-[9px] sm:text-[10px] font-bold tracking-wider uppercase ${isComplete ? 'text-emerald-700' : 'text-indigo-600'}">
+                                No.${firstNo}〜${lastNo}
+                            </span>
+                            <h4 class="font-serif font-extrabold text-sm sm:text-lg text-slate-900 leading-tight">
+                                Stage ${s}
+                            </h4>
+                        </div>
+                        ${
+                            isComplete
+                                ? `<span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-2xs">
+                                     <i data-lucide="check" class="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]"></i>
+                                   </span>`
+                                : `<span class="text-[11px] sm:text-xs font-black text-slate-400 group-hover:text-indigo-600 transition">
+                                     ${masteredCount}/${stageTotal}
+                                   </span>`
+                        }
+                    </div>
+
+                    <div class="w-full">
+                        <div class="w-full h-1.5 sm:h-2 bg-stone-100 rounded-full overflow-hidden flex">
+                            <div class="h-full bg-emerald-500 transition-all" style="width: ${(masteredCount / stageTotal) * 100}%"></div>
+                            <div class="h-full bg-amber-400 transition-all" style="width: ${(learningCount / stageTotal) * 100}%"></div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+            lucide.createIcons();
+        }
+
+        /**
+         * ============================================================================
+         * 5. クイズ開始・出題・タイマー制御ロジック
+         * ============================================================================
+         */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startStageQuiz(stageNum) {
+            const startIdx = (stageNum - 1) * STAGE_SIZE;
+            const stageWords = KOBUN_WORDS.slice(startIdx, startIdx + STAGE_SIZE);
+            const firstNo = stageWords[0].id;
+            const lastNo = stageWords[stageWords.length - 1].id;
+
+            quizState = {
+                mode: 'stage',
+                stageNum: stageNum,
+                title: `Stage ${stageNum}（No.${firstNo}〜${lastNo}）`,
+                questions: shuffleArray(stageWords),
+                currentIndex: 0,
+                correctCount: 0,
+                promotedCount: 0,
+                demotedCount: 0,
+                history: [],
+                answered: false,
+                timerId: null,
+                timeLeft: TIME_LIMIT_SEC,
+                currentChoices: []
+            };
+            launchQuizView();
+        }
+
+        function startSpecialQuiz(mode, limit = 10) {
+            let pool = [];
+            let baseTitle = '';
+
+            if (mode === 'unlearned') {
+                pool = KOBUN_WORDS.filter(w => !userProgress[w.id].mastered);
+                baseTitle = 'Unlearned Words';
+            } else if (mode === 'mastered') {
+                pool = KOBUN_WORDS.filter(w => userProgress[w.id].mastered);
+                baseTitle = 'Learned Words';
+            } else if (mode === 'checked') {
+                pool = KOBUN_WORDS.filter(w => isWordChecked(w.id));
+                baseTitle = 'Saved Words';
+            }
+
+            if (pool.length === 0) {
+                showToast(mode === 'checked' ? 'Save済みの単語がありません' : '対象の単語がありません');
+                return;
+            }
+
+            const shuffled = shuffleArray(pool);
+            const selected = limit === 'all' ? shuffled : shuffled.slice(0, limit);
+            const countLabel = limit === 'all' ? `All (${selected.length})` : `${selected.length}`;
+
+            quizState = {
+                mode: mode,
+                stageNum: 0,
+                questionLimit: limit,
+                title: `${baseTitle} (${countLabel})`,
+                questions: selected,
+                currentIndex: 0,
+                correctCount: 0,
+                promotedCount: 0,
+                demotedCount: 0,
+                history: [],
+                answered: false,
+                timerId: null,
+                timeLeft: TIME_LIMIT_SEC,
+                currentChoices: []
+            };
+            launchQuizView();
+        }
+
+        function startAllRandomQuiz(count) {
+            const selected = shuffleArray(KOBUN_WORDS).slice(0, count);
+            quizState = {
+                mode: 'all_random',
+                stageNum: count,
+                questionLimit: count,
+                title: `Random315 (${count})`,
+                questions: selected,
+                currentIndex: 0,
+                correctCount: 0,
+                promotedCount: 0,
+                demotedCount: 0,
+                history: [],
+                answered: false,
+                timerId: null,
+                timeLeft: TIME_LIMIT_SEC,
+                currentChoices: []
+            };
+            launchQuizView();
+        }
+
+        function retryCurrentQuiz() {
+            if (quizState.mode === 'stage') {
+                startStageQuiz(quizState.stageNum);
+            } else if (quizState.mode === 'all_random') {
+                startAllRandomQuiz(quizState.stageNum);
+            } else {
+                startSpecialQuiz(quizState.mode, quizState.questionLimit);
+            }
+        }
+
+        function launchQuizView() {
+            quizState.snapshotProgress = JSON.parse(JSON.stringify(userProgress));
+            quizState.snapshotHistory = JSON.parse(JSON.stringify(dailyHistory));
+            quizState.snapshotScoreCount = totalCorrectScoreCount;
+
+            ['stages', 'result', 'dict'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById('view-quiz').classList.remove('hidden');
+            document.getElementById('quiz-mode-label').textContent = quizState.title;
+            document.getElementById('quiz-q-total').textContent = quizState.questions.length;
+            renderCurrentQuestion();
+        }
+
+        function renderCurrentQuestion() {
+            stopTimer();
+            quizState.answered = false;
+            quizState.timeLeft = TIME_LIMIT_SEC;
+
+            const qIdx = quizState.currentIndex;
+            const wordObj = quizState.questions[qIdx];
+            const prog = userProgress[wordObj.id];
+
+            document.getElementById('quiz-q-num').textContent = qIdx + 1;
+            document.getElementById('word-reading').textContent = `No.${wordObj.id}（${wordObj.chapter}） ／ ${wordObj.reading}`;
+            document.getElementById('word-display').textContent = wordObj.word;
+            updateQuizCheckButton();
+
+            const badge = document.getElementById('word-status-badge');
+            if (prog.mastered) {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+                badge.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Learned`;
+            } else if (prog.streak === 1) {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                badge.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Learning`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+                badge.innerHTML = `Unlearned`;
+            }
+
+            const qCard = document.getElementById('question-card');
+            qCard.className = 'bg-white rounded-2xl p-3.5 sm:p-6 border border-stone-200 shadow-sm text-center mb-3 sm:mb-4 relative overflow-hidden transition';
+            const mobileNextHint = document.getElementById('mobile-next-hint');
+            if (mobileNextHint) mobileNextHint.classList.add('hidden');
+
+            const isMobile = window.innerWidth < 640;
+            const distractorCount = isMobile ? 5 : 7;
+
+            // 意味を個別パーツに分解し、正解や他の選択肢と意味が重複・酷似するダミーを除外する
+            const extractMeaningParts = (meaningStr) => {
+                return meaningStr
+                    .split(/[①②③④⑤⑥⑦⑧⑨⑩・（）\(\)「」〜\s　]+/)
+                    .map(s => s.replace(/である$|だ$|する$|なる$/, '').trim())
+                    .filter(s => s.length >= 2);
+            };
+
+            const isOverlappingMeaning = (partsA, partsB) => {
+                for (const a of partsA) {
+                    for (const b of partsB) {
+                        if (a === b) return true;
+                        if (a.length >= 3 && b.length >= 3 && (a.includes(b) || b.includes(a))) return true;
+                    }
+                }
+                return false;
+            };
+
+            const correctParts = extractMeaningParts(wordObj.meaning);
+            const selectedDistractors = [];
+            const selectedPartsList = [correctParts];
+
+            for (const candidate of shuffleArray(KOBUN_WORDS)) {
+                if (candidate.id === wordObj.id || candidate.meaning === wordObj.meaning) continue;
+                const candParts = extractMeaningParts(candidate.meaning);
+                const hasOverlap = selectedPartsList.some(existingParts => isOverlappingMeaning(existingParts, candParts));
+                if (!hasOverlap) {
+                    selectedDistractors.push(candidate);
+                    selectedPartsList.push(candParts);
+                    if (selectedDistractors.length === distractorCount) break;
+                }
+            }
+
+            const eightChoices = shuffleArray([
+                { text: wordObj.meaning, isCorrect: true, isUnknown: false },
+                ...selectedDistractors.map(d => ({ text: d.meaning, isCorrect: false, isUnknown: false }))
+            ]);
+
+            eightChoices.push({
+                text: 'わからない',
+                isCorrect: false,
+                isUnknown: true
+            });
+
+            quizState.currentChoices = eightChoices;
+
+            const choicesGrid = document.getElementById('choices-grid');
+            choicesGrid.innerHTML = '';
+
+            eightChoices.forEach((choice, idx) => {
+                const num = idx + 1;
+                const btn = document.createElement('button');
+                btn.id = `choice-btn-${idx}`;
+                btn.onclick = () => handleAnswer(idx, false);
+
+                if (choice.isUnknown) {
+                    btn.className = 'choice-btn flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3.5 rounded-xl border-2 border-dashed border-stone-300 bg-stone-100/90 hover:bg-stone-200/70 hover:border-slate-400 text-slate-600 text-left font-bold';
+                    btn.innerHTML = `
+                        <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-slate-600 text-white text-xs font-black flex items-center justify-center shrink-0">${num}</span>
+                        <span class="text-xs sm:text-sm">${choice.text}</span>
+                    `;
+                } else {
+                    btn.className = 'choice-btn flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3.5 rounded-xl border-2 border-stone-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/40 text-slate-800 text-left shadow-2xs';
+                    btn.innerHTML = `
+                        <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-stone-100 border border-stone-200 text-slate-700 text-xs font-black flex items-center justify-center shrink-0">${num}</span>
+                        <span class="text-xs sm:text-[15px] font-bold leading-snug">${choice.text}</span>
+                    `;
+                }
+                choicesGrid.appendChild(btn);
+            });
+
+            // PC版：9番「わからない」の右隣（10枠目）に配置する「次の問題へ」ボタン（回答後のみ表示）
+            const isLast = quizState.currentIndex >= quizState.questions.length - 1;
+            const pcNextBtn = document.createElement('button');
+            pcNextBtn.id = 'btn-pc-next-question';
+            pcNextBtn.onclick = () => nextQuestion();
+            pcNextBtn.className = 'hidden items-center justify-center gap-2 p-2.5 sm:p-3.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-sm shadow-sm transition animate-pop';
+            pcNextBtn.innerHTML = `
+                <span>${isLast ? '結果を見る' : 'NEXT'}</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            `;
+            choicesGrid.appendChild(pcNextBtn);
+
+            lucide.createIcons();
+            startTimer();
+        }
+
+        function handleQuestionCardClick() {
+            if (!quizState.answered) return;
+            if (window.innerWidth < 640) {
+                nextQuestion();
+            }
+        }
+
+        function startTimer() {
+            const timerBar = document.getElementById('timer-bar');
+            const timerText = document.getElementById('timer-text');
+
+            timerBar.style.width = '100%';
+            timerBar.className = 'h-full bg-indigo-600 transition-all duration-75 ease-linear';
+            timerText.textContent = `${TIME_LIMIT_SEC.toFixed(1)}秒`;
+            timerText.className = 'font-mono text-sm font-bold text-indigo-900';
+
+            const startTime = performance.now();
+            const durationMs = TIME_LIMIT_SEC * 1000;
+
+            quizState.timerId = setInterval(() => {
+                const elapsed = performance.now() - startTime;
+                const remainingMs = Math.max(0, durationMs - elapsed);
+                const remainingSec = remainingMs / 1000;
+                const pct = (remainingMs / durationMs) * 100;
+
+                timerBar.style.width = `${pct}%`;
+                timerText.textContent = `${remainingSec.toFixed(1)}秒`;
+
+                if (remainingSec <= 5) {
+                    timerBar.className = 'h-full bg-rose-600 transition-all duration-75 ease-linear';
+                    timerText.className = 'font-mono text-sm font-black text-rose-600';
+                } else if (remainingSec <= 10) {
+                    timerBar.className = 'h-full bg-amber-500 transition-all duration-75 ease-linear';
+                    timerText.className = 'font-mono text-sm font-bold text-amber-700';
+                }
+
+                if (remainingMs <= 0) {
+                    stopTimer();
+                    handleAnswer(-1, true);
+                }
+            }, 50);
+        }
+
+        function stopTimer() {
+            if (quizState.timerId) {
+                clearInterval(quizState.timerId);
+                quizState.timerId = null;
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 6. 回答判定＆習得ステータス更新ロジック
+         * ============================================================================
+         */
+        function handleAnswer(selectedIndex, isTimeout) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+            stopTimer();
+
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
+            }
+
+            const wordObj = quizState.questions[quizState.currentIndex];
+            const prog = userProgress[wordObj.id];
+            const wasMastered = prog.mastered;
+            const prevStreak = prog.streak;
+
+            const selectedChoice = selectedIndex >= 0 ? quizState.currentChoices[selectedIndex] : null;
+            const isCorrect = Boolean(selectedChoice && selectedChoice.isCorrect);
+            const isUnknown = Boolean(selectedChoice && selectedChoice.isUnknown);
+
+            let statusChangeText = '';
+            let statusChangeClass = '';
+            let outcomeType = '';
+
+            if (isCorrect) {
+                quizState.correctCount++;
+                recordSolvedQuestion();
+                if (wasMastered) {
+                    statusChangeText = 'Learnedキープ！';
+                    statusChangeClass = 'bg-emerald-100 text-emerald-800';
+                    outcomeType = 'kept';
+                } else {
+                    prog.streak += 1;
+                    if (prog.streak >= 2) {
+                        prog.mastered = true;
+                        quizState.promotedCount++;
+                        statusChangeText = '祝・Learnedに昇格！(2/2)';
+                        statusChangeClass = 'bg-emerald-600 text-white';
+                        outcomeType = 'promoted';
+                    } else {
+                        statusChangeText = 'Learning 1/2（あと1回でLearned！）';
+                        statusChangeClass = 'bg-amber-100 text-amber-900';
+                        outcomeType = 'streak1';
+                    }
+                }
+            } else {
+                prog.streak = 0;
+                prog.mastered = false;
+                if (wasMastered) {
+                    quizState.demotedCount++;
+                    statusChangeText = 'Learned → Unlearnedへ降格 (0/2)';
+                    statusChangeClass = 'bg-rose-600 text-white';
+                    outcomeType = 'demoted';
+                } else if (prevStreak === 1) {
+                    statusChangeText = '連続記録リセット (1/2 → 0/2)';
+                    statusChangeClass = 'bg-rose-100 text-rose-800';
+                    outcomeType = 'reset';
+                } else {
+                    statusChangeText = 'Unlearnedのまま (0/2)';
+                    statusChangeClass = 'bg-slate-200 text-slate-700';
+                    outcomeType = 'stay_unlearned';
+                }
+            }
+
+            saveProgress();
+
+            quizState.history.push({
+                wordObj,
+                isCorrect,
+                isTimeout,
+                isUnknown,
+                outcomeType,
+                newStatus: { ...prog }
+            });
+
+            quizState.currentChoices.forEach((c, idx) => {
+                const btn = document.getElementById(`choice-btn-${idx}`);
+                btn.disabled = true;
+
+                if (c.isCorrect) {
+                    btn.className = 'flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-left shadow-sm';
+                    btn.querySelector('span:first-child').className = 'w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-emerald-600 text-white text-xs font-black flex items-center justify-center shrink-0';
+                } else if (idx === selectedIndex) {
+                    btn.className = 'flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950 text-left';
+                    btn.querySelector('span:first-child').className = 'w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-rose-600 text-white text-xs font-black flex items-center justify-center shrink-0';
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            const qCard = document.getElementById('question-card');
+            if (!isCorrect) {
+                qCard.classList.add('animate-shake');
+            }
+            // スマホ版：設問カード自体を「次の問題へ」タップ領域として有効化
+            qCard.classList.add('cursor-pointer', 'sm:cursor-default', 'border-indigo-400', 'ring-2', 'ring-indigo-200', 'sm:border-stone-200', 'sm:ring-0');
+
+            const isLast = quizState.currentIndex >= quizState.questions.length - 1;
+            const mobileNextHint = document.getElementById('mobile-next-hint');
+            const mobileNextLabel = document.getElementById('mobile-next-label');
+            if (mobileNextHint && mobileNextLabel) {
+                mobileNextLabel.textContent = isLast ? 'Tap to see the results' : 'Tap to Continue';
+                mobileNextHint.classList.remove('hidden');
+            }
+
+            // PC版：9番「わからない」の右隣に「次の問題へ」ボタンを表示
+            const pcNextBtn = document.getElementById('btn-pc-next-question');
+            if (pcNextBtn) {
+                pcNextBtn.classList.remove('hidden');
+                pcNextBtn.classList.add('hidden', 'sm:flex');
+            }
+
+            lucide.createIcons();
+        }
+
+        function nextQuestion() {
+            if (quizState.currentIndex < quizState.questions.length - 1) {
+                quizState.currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                showResultView();
+            }
+        }
+
+        function quitQuiz() {
+            if (!pendingNavTab) pendingNavTab = 'stages';
+            document.getElementById('quit-confirm-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeQuitConfirmModal() {
+            pendingNavTab = null;
+            document.getElementById('quit-confirm-modal').classList.add('hidden');
+        }
+
+        function discardQuizSession() {
+            if (quizState.snapshotProgress) {
+                Object.keys(userProgress).forEach(id => {
+                    if (quizState.snapshotProgress[id]) {
+                        userProgress[id] = { ...quizState.snapshotProgress[id] };
+                    }
+                });
+                quizState.snapshotProgress = null;
+                saveProgress();
+            }
+            if (quizState.snapshotHistory) {
+                Object.keys(dailyHistory).forEach(k => delete dailyHistory[k]);
+                Object.assign(dailyHistory, quizState.snapshotHistory);
+                quizState.snapshotHistory = null;
+                saveDailyHistory();
+            }
+            if (typeof quizState.snapshotScoreCount === 'number') {
+                totalCorrectScoreCount = Math.max(0, quizState.snapshotScoreCount - 10);
+                saveTotalScoreCount();
+            }
+        }
+
+        function confirmQuitQuiz() {
+            const targetTab = pendingNavTab || 'stages';
+            closeQuitConfirmModal();
+            stopTimer();
+            discardQuizSession();
+            document.getElementById('view-quiz').classList.add('hidden');
+            switchTab(targetTab);
+            showToast('道半ばにして志を捨てし者、意気地なき者なり。');
+        }
+
+        function updateSaveAllIncorrectButton() {
+            const btn = document.getElementById('btn-save-all-incorrect');
+            if (!btn) return;
+            const incorrectItems = quizState.history.filter(item => !item.isCorrect);
+            if (incorrectItems.length === 0) {
+                btn.disabled = true;
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold transition opacity-40 cursor-not-allowed';
+                return;
+            }
+            btn.disabled = false;
+            const allChecked = incorrectItems.every(item => isWordChecked(item.wordObj.id));
+            if (allChecked) {
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-amber-950 border border-amber-500 text-[11px] font-bold transition shadow-2xs';
+            } else {
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold transition';
+            }
+        }
+
+        function saveAllIncorrectWords() {
+            const incorrectItems = quizState.history.filter(item => !item.isCorrect);
+            if (incorrectItems.length === 0) return;
+
+            const allAlreadyChecked = incorrectItems.every(item => isWordChecked(item.wordObj.id));
+
+            if (!allAlreadyChecked) {
+                const newlyAdded = [];
+                incorrectItems.forEach(item => {
+                    const id = item.wordObj.id;
+                    if (!checkedWords[id]) {
+                        checkedWords[id] = true;
+                        newlyAdded.push(id);
+                    }
+                });
+                quizState.addedIncorrectIds = newlyAdded;
+                saveCheckedWords();
+                renderDashboard();
+                renderDictionary();
+                updateResultCheckButtons();
+                updateSaveAllIncorrectButton();
+                showToast(`${newlyAdded.length}語をSaved wordsに追加しました`);
+            } else {
+                const toRevert = (quizState.addedIncorrectIds && quizState.addedIncorrectIds.length > 0)
+                    ? quizState.addedIncorrectIds
+                    : incorrectItems.map(item => item.wordObj.id);
+                toRevert.forEach(id => {
+                    delete checkedWords[id];
+                });
+                quizState.addedIncorrectIds = [];
+                saveCheckedWords();
+                renderDashboard();
+                renderDictionary();
+                updateResultCheckButtons();
+                updateSaveAllIncorrectButton();
+                showToast('Saved wordsへの追加を元に戻しました');
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 7. リザルト画面描画
+         * ============================================================================
+         */
+        function showResultView() {
+            stopTimer();
+            document.getElementById('view-quiz').classList.add('hidden');
+            document.getElementById('view-result').classList.remove('hidden');
+
+            const isPerfect = quizState.questions.length > 0 && quizState.correctCount === quizState.questions.length;
+            const iconBox = document.getElementById('result-icon-box');
+            const subtitleEl = document.getElementById('result-subtitle');
+            if (iconBox) {
+                iconBox.innerHTML = `<i data-lucide="${isPerfect ? 'crown' : 'brain'}" class="w-8 h-8"></i>`;
+            }
+            if (subtitleEl) {
+                subtitleEl.textContent = isPerfect ? 'Siuuuuuuuuuuu' : 'Never give up.';
+            }
+
+            document.getElementById('result-title').textContent =
+                quizState.mode === 'stage' ? `Stage ${quizState.stageNum}` : quizState.title;
+            document.getElementById('res-correct').textContent = quizState.correctCount;
+            document.getElementById('res-total').textContent = quizState.questions.length;
+            document.getElementById('res-promoted').textContent = quizState.promotedCount;
+            document.getElementById('res-demoted').textContent = quizState.demotedCount;
+
+            quizState.addedIncorrectIds = [];
+            updateSaveAllIncorrectButton();
+
+            const listEl = document.getElementById('result-word-list');
+            listEl.innerHTML = '';
+
+            quizState.history.forEach(item => {
+                const { wordObj, isCorrect, newStatus, outcomeType } = item;
+                let dotHtml = '';
+
+                if (newStatus.mastered) {
+                    dotHtml = `<span title="${outcomeType === 'promoted' ? '新規Learned' : 'Learned'}" class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>`;
+                } else if (newStatus.streak === 1) {
+                    dotHtml = `<span title="Learning (1/2)" class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>`;
+                } else {
+                    dotHtml = `<span title="${outcomeType === 'demoted' ? 'Unlearnedへ降格' : 'Unlearned (0/2)'}" class="inline-block w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0"></span>`;
+                }
+
+                const row = document.createElement('div');
+                row.className = 'p-2.5 sm:p-3 bg-white flex items-center justify-between gap-2 sm:gap-3';
+                const checked = isWordChecked(wordObj.id);
+                row.innerHTML = `
+                    <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+                        <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-black ${
+                            isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+                        }">
+                            ${isCorrect ? '○' : '×'}
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <div class="font-bold text-xs sm:text-sm text-slate-900">
+                                <span class="text-[11px] sm:text-xs text-slate-400 font-mono mr-1">No.${wordObj.id}</span>${wordObj.word} <span class="text-[11px] sm:text-xs font-normal text-slate-500">（${wordObj.reading}）</span>
+                            </div>
+                            <div class="text-xs text-slate-600 break-words leading-snug mt-0.5">${wordObj.meaning}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        ${dotHtml}
+                        <button onclick="toggleWordCheck(${wordObj.id}, event)" data-word-id="${wordObj.id}" title="Save切り替え" class="result-check-btn p-1.5 rounded-lg border border-stone-200 hover:bg-amber-50 transition focus:outline-none">
+                            <i data-lucide="star" class="w-4 h-4 ${checked ? 'fill-amber-400 text-amber-500' : 'text-slate-300 hover:text-amber-400'}"></i>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * ============================================================================
+         * 8. 単語一覧（辞書）描画＆フィルタリング
+         * ============================================================================
+         */
+        function setDictFilter(filter) {
+            currentDictFilter = filter;
+            document.querySelectorAll('.dict-filter-btn').forEach(btn => {
+                btn.className = 'dict-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 whitespace-nowrap';
+            });
+            const activeBtn = document.getElementById(`filter-${filter}`);
+            activeBtn.className = 'dict-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-950 shadow-sm whitespace-nowrap';
+            const bulkBar = document.getElementById('checked-bulk-bar');
+            if (bulkBar) {
+                if (filter === 'checked') bulkBar.classList.remove('hidden');
+                else bulkBar.classList.add('hidden');
+            }
+            renderDictionary();
+        }
+
+        function renderDictionary() {
+            const query = document.getElementById('dict-search').value.trim().toLowerCase();
+            const tbody = document.getElementById('dict-tbody');
+            tbody.innerHTML = '';
+
+            const filtered = KOBUN_WORDS.filter(w => {
+                const prog = userProgress[w.id];
+                const checked = isWordChecked(w.id);
+                if (currentDictFilter === 'checked' && !checked) return false;
+                if (currentDictFilter === 'mastered' && !prog.mastered) return false;
+                if (currentDictFilter === 'learning' && (prog.mastered || prog.streak !== 1)) return false;
+                if (currentDictFilter === 'unlearned' && (prog.mastered || prog.streak !== 0)) return false;
+
+                if (!query) return true;
+                return (
+                    String(w.id) === query ||
+                    w.word.toLowerCase().includes(query) ||
+                    w.reading.toLowerCase().includes(query) ||
+                    w.meaning.toLowerCase().includes(query)
+                );
+            });
+
+            document.getElementById('dict-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-10 text-center text-slate-400 text-sm">
+                            条件に一致する古文単語が見つかりませんでした
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filtered.forEach(w => {
+                const prog = userProgress[w.id];
+                const checked = isWordChecked(w.id);
+                let statusDot = '';
+
+                if (prog.mastered) {
+                    statusDot = `<span title="Learned" class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>`;
+                } else if (prog.streak === 1) {
+                    statusDot = `<span title="Learning (1/2)" class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400"></span>`;
+                } else {
+                    statusDot = `<span title="Unlearned (0/2)" class="inline-block w-2.5 h-2.5 rounded-full bg-slate-400"></span>`;
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-stone-50/80 transition';
+                tr.innerHTML = `
+                    <td class="py-2.5 sm:py-3 px-1.5 sm:px-2 text-center">
+                        <button onclick="toggleWordCheck(${w.id}, event)" title="Save切り替え" class="p-1 sm:p-1.5 rounded-lg hover:bg-amber-50 transition focus:outline-none">
+                            <i data-lucide="star" class="w-4 h-4 ${checked ? 'fill-amber-400 text-amber-500' : 'text-slate-300 hover:text-amber-400'}"></i>
+                        </button>
+                    </td>
+                    <td class="py-2.5 sm:py-3 px-2 sm:px-4 font-mono text-xs text-slate-500 font-bold">
+                        <div>${w.id}</div>
+                        <div class="text-[10px] font-normal text-slate-400">${w.chapter}</div>
+                    </td>
+                    <td class="py-2.5 sm:py-3 px-2 sm:px-4">
+                        <div class="font-serif font-extrabold text-sm sm:text-base text-slate-900">${w.word}</div>
+                        <div class="text-[11px] sm:text-xs text-indigo-700 font-medium">${w.reading}</div>
+                    </td>
+                    <td class="py-2.5 sm:py-3 px-2 sm:px-4 font-bold text-xs sm:text-sm text-slate-700 leading-snug">${w.meaning}</td>
+                    <td class="py-2.5 sm:py-3 px-1.5 sm:px-3 text-center">${statusDot}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+            lucide.createIcons();
+        }
+
+        // キーボードショートカット (1〜9キーで回答、Enter/Spaceキーで次へ)
+        window.addEventListener('keydown', (e) => {
+            const quizView = document.getElementById('view-quiz');
+            if (!quizView || quizView.classList.contains('hidden')) return;
+            if (e.isComposing || e.repeat) return;
+
+            if (!quizState.answered) {
+                let num = 0;
+                if (e.key >= '1' && e.key <= '9') {
+                    num = parseInt(e.key, 10);
+                } else if (e.code && e.code.startsWith('Digit')) {
+                    num = parseInt(e.code.replace('Digit', ''), 10);
+                } else if (e.code && e.code.startsWith('Numpad')) {
+                    num = parseInt(e.code.replace('Numpad', ''), 10);
+                } else if (e.key >= '１' && e.key <= '９') {
+                    num = e.key.charCodeAt(0) - '１'.charCodeAt(0) + 1;
+                }
+
+                if (num >= 1 && num <= 9 && num <= quizState.currentChoices.length) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    handleAnswer(num - 1, false);
+                }
+            } else {
+                if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter' || e.key === ' ' || e.code === 'Space') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    nextQuestion();
+                }
+            }
+        }, true);
+
+        // タブを閉じる・リロード時の途中離脱警告＆データ破棄
+        window.addEventListener('beforeunload', (e) => {
+            if (isQuizInProgress()) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        window.addEventListener('pagehide', () => {
+            if (isQuizInProgress()) {
+                discardQuizSession();
+            }
+        });
+
+        // 起動
+        window.addEventListener('hashchange', checkUrlBackupRestore);
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

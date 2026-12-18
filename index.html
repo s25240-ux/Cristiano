@@ -220,11 +220,27 @@
           : '<i data-lucide="moon" class="w-4 h-4"></i>';
         if (window.lucide) lucide.createIcons();
       }
+      try {
+        localStorage.setItem('cristiano_theme', dark ? 'dark' : 'light');
+      } catch (e) {
+        // ignore storage errors
+      }
     }
 
     function toggleTheme() {
       applyTheme(!document.documentElement.classList.contains('dark'));
     }
+
+    // 前回保存したテーマを読み込む
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('cristiano_theme');
+        if (saved === 'dark') applyTheme(true);
+        else if (saved === 'light') applyTheme(false);
+      } catch (e) {
+        // ignore storage errors
+      }
+    })();
 
     function renderScores({ monthly = 0, total = 0 } = {}) {
       const mEl = document.getElementById('monthly-kojo-score');
